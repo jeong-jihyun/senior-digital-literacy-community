@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Head from "@/components/Head";
+import Icon from "@/components/Icon";
+import { CATS, CLASSES, DAYS, filterClasses } from "@/lib/classes";
+import { dateText, nextDate, timeText } from "@/lib/date";
+
+export const metadata: Metadata = { title: "수업 찾기" };
+type Q = Promise<{ cat?: string | string[]; day?: string | string[] }>;
+
+export default async function Classes({ searchParams }: { searchParams: Q }) {
+  const q = await searchParams;
+  const cat = CATS.find((c) => c === q.cat), day = DAYS.find((d) => d === q.day);
+  const list = filterClasses(CLASSES, cat, day).map((c) => ({ c, x: nextDate(c) })).sort((a, b) => Date.UTC(a.x.y, a.x.m, a.x.d) - Date.UTC(b.x.y, b.x.m, b.x.d));
+  const to = (c?: string, d?: string) => {
+    const p = new URLSearchParams();
+    if (c) p.set("cat", c);
+    if (d) p.set("day", d);
+    return `/classes${p.size ? `?${p}` : ""}`;
+  };
+  return (
+    <>
+      <Head title="수업 찾기" sub="무엇을 배우고 싶으세요?" />
+      <section className="card">
+        <div className="sec"><h2 className="h3" id="f1">배우고 싶은 것</h2><div className="chips" role="group" aria-labelledby="f1">
+          {[undefined, ...CATS].map((c) => <Link key={c ?? "all"} href={to(c, day)} scroll={false} aria-current={c === cat || undefined}>{c ?? "전체"}</Link>)}
+        </div></div>
+        <div className="sec"><h2 className="h3" id="f2">올 수 있는 요일</h2><div className="chips" role="group" aria-labelledby="f2">
+          {[undefined, ...DAYS].map((d) => <Link key={d ?? "all"} href={to(cat, d)} scroll={false} aria-current={d === day || undefined}>{d ?? "모두"}</Link>)}
+        </div></div>
+      </section>
+      <section className="sec">
+        <h2 role="status" data-read>수업 {list.length}개</h2>
+        {list.length ? (
+          <div className="g3">{list.map(({ c, x }) => (
+            <article key={c.id} className="card">
+              <div className="row"><span className="art"><Icon name={c.icon} size={34} /></span><div data-read><h3>{c.title}</h3><p className="s">{dateText(x)}({c.day}) {timeText(c.time)}</p></div></div>
+              <div className="tags"><span className="tag">{c.level}</span><span className="tag o">{c.minutes}분</span><span className="tag o">정원 {c.capacity}명</span></div>
+              <Link href={`/classes/${c.id}`} className="btn" aria-label={`${c.title} 자세히 보기`}>자세히 보기</Link>
+            </article>
+          ))}</div>
+        ) : (
+          <div className="card"><p data-read>맞는 수업이 없어요. 요일이나 배우고 싶은 것을 바꿔 보세요.</p><Link href="/classes" scroll={false} className="btn">처음 조건으로 보기</Link></div>
+        )}
+        <p className="s">지금 보이는 수업은 준비 중인 예시예요.</p>
+      </section>
+    </>
+  );
+}

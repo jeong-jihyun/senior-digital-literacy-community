@@ -1,2 +1,9 @@
 __pycache__/
 .pytest_cache/
+
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.env*
