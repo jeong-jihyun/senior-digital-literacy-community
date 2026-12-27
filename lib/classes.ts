@@ -1,4 +1,4 @@
-// 1단계: 예시 수업. 2단계에서 데이터베이스로 옮긴다.
+// 예시 수업. 데이터베이스가 비어 있을 때 한 번 넣고, 연결이 안 될 때 둘러보기용으로도 쓴다.
 export const CATS = ["스마트폰", "키오스크", "생활", "AI"] as const;
 export const DAYS = ["월", "화", "수", "목", "금", "토", "일"] as const;
 export type Cat = (typeof CATS)[number];
@@ -9,7 +9,7 @@ export type IconName =
 
 export type Class = {
   id: string; title: string; cat: Cat; level: string; day: Day; time: string; minutes: number;
-  capacity: number; icon: IconName; summary: string; goals: string[];
+  capacity: number; icon: IconName; summary: string; goals: string[]; place?: string | null;
 };
 
 export const CLASSES: Class[] = [

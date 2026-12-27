@@ -3,16 +3,17 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import Speak from "@/components/Speak";
 import Week, { type WeekDay } from "@/components/Week";
-import { CLASSES } from "@/lib/classes";
-import { dateText, nextDate, nextSevenDays, timeText } from "@/lib/date";
+import { dateText, nextSevenDays, timeText } from "@/lib/date";
+import { getBoard } from "@/lib/enroll";
 import face from "@/public/images/face.jpg";
 
 export const dynamic = "force-dynamic"; // 날짜가 매일 바뀐다
 
-export default function Home() {
+export default async function Home() {
+  const { items } = await getBoard();
   const days: WeekDay[] = nextSevenDays().map((x) => ({
     key: x.key, d: x.d, day: x.day, label: `${dateText(x)} ${x.day}요일`,
-    items: CLASSES.filter((c) => nextDate(c).key === x.key).map((c) => ({ id: c.id, title: c.title, time: timeText(c.time), icon: c.icon })),
+    items: items.filter((i) => i.x.key === x.key).map(({ c }) => ({ id: c.id, title: c.title, time: timeText(c.time), icon: c.icon })),
   }));
   return (
     <>
@@ -35,7 +36,7 @@ export default function Home() {
       <section className="sec">
         <div className="row b"><h2 data-read>다가오는 수업</h2><Link href="/classes" className="btn sm">전체 보기</Link></div>
         <Week days={days} />
-        <p className="s">지금 보이는 수업은 준비 중인 예시예요.</p>
+        <p className="s">지금 보이는 수업은 예시예요.</p>
       </section>
       <Link href="/community" className="help"><b aria-hidden="true">?</b>도움말</Link>
     </>

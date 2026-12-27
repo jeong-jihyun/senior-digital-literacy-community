@@ -1,12 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Head from "@/components/Head";
+import Icon from "@/components/Icon";
+import { dateText, fromKey, hasStarted, timeText } from "@/lib/date";
+import { listMine, type Mine } from "@/lib/enroll";
+import { currentUser, loginReady } from "@/lib/session";
 export const metadata: Metadata = { title: "내 배움" };
-export default function Learning() {
+const MSG: Record<string, string> = { cancelled: "신청을 취소했어요.", gone: "이미 취소했거나 없는 신청이에요.", started: "이미 시작한 수업은 취소할 수 없어요." };
+const Row = ({ m }: { m: Mine }) => { const x = fromKey(m.date); return (
+  <Link href={`/learning/${m.id}`}><span className="art"><Icon name={m.c.icon} size={34} /></span>
+    <span className="grow" data-read><span className="s">{dateText(x)}({x.day}) {timeText(m.c.time)}</span><b>{m.c.title}</b><span className="s">{m.status === "on" ? (m.promoted ? "자리가 나서 신청됐어요" : "신청됨") : `대기 ${m.position}번째`}</span></span><Icon name="next" size={26} /></Link>
+); };
+
+export default async function Learning({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
+  const { m } = await searchParams, u = await currentUser(), list = u ? await listMine(u.id) : [];
+  const soon = list.filter((i) => !hasStarted(i.date, i.c.time)), past = list.filter((i) => i.status === "on" && hasStarted(i.date, i.c.time)).reverse();
   return (
     <>
-      <Head title="내 배움" sub="신청한 수업과 연습을 모아 볼 곳이에요." />
-      <section className="card narrow"><h2 data-read>아직 준비하고 있어요</h2><p data-read>수업 신청이 열리면 신청한 수업을 여기서 볼 수 있어요.</p><Link href="/classes" className="btn y">수업 둘러보기</Link></section>
+      <Head title="내 배움" sub={u ? `${u.name ? `${u.name} 님이 ` : ""}신청한 수업이에요.` : "신청한 수업을 모아 보는 곳이에요."} />
+      {m && MSG[m] && <p className="note narrow" role="status"><b>{MSG[m]}</b></p>}
+      {!u ? <section className="card narrow"><p data-read>{loginReady() ? "로그인하면 신청한 수업을 볼 수 있어요." : "신청 기능을 준비하고 있어요. 수업은 지금 둘러볼 수 있어요."}</p>{loginReady() && <Link href="/login" className="btn y">로그인하기</Link>}<Link href="/classes" className={loginReady() ? "btn" : "btn y"}>수업 둘러보기</Link></section>
+        : <>
+          <section className="sec"><h2 data-read>다가오는 수업</h2>
+            {soon.length ? <div className="todo">{soon.map((i) => <Row key={i.id} m={i} />)}</div> : <div className="card narrow"><p data-read>신청한 수업이 없어요.</p><Link href="/classes" className="btn y">수업 찾아보기</Link></div>}
+          </section>
+          {past.length > 0 && <section className="sec"><h2 data-read>지난 수업</h2><div className="todo">{past.map((i) => <Row key={i.id} m={i} />)}</div></section>}
+        </>}
     </>
   );
 }

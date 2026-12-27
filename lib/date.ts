@@ -14,7 +14,7 @@ export function koreaNow(now = new Date()) {
 
 function ymd(ms: number): YMD {
   const t = new Date(ms), y = t.getUTCFullYear(), m = t.getUTCMonth() + 1, d = t.getUTCDate();
-  return { y, m, d, day: DAYS[(t.getUTCDay() + 6) % 7], key: `${y}-${m}-${d}` };
+  return { y, m, d, day: DAYS[(t.getUTCDay() + 6) % 7], key: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` };
 }
 
 export const isClosed = (x: YMD) => CLOSED.has(`${x.m}-${x.d}`);
@@ -41,3 +41,14 @@ export function timeText(t: string) {
   return `${h < 12 ? "오전" : "오후"} ${h > 12 ? h - 12 : h}시${m ? ` ${m}분` : ""}`;
 }
 export const dateText = (x: YMD) => `${x.m}월 ${x.d}일`;
+
+/** "2027-01-08" 꼴의 날짜를 화면용으로 바꾼다. */
+export function fromKey(key: string): YMD {
+  const [y, m, d] = key.split("-").map(Number);
+  return ymd(Date.UTC(y, m - 1, d));
+}
+
+/** 수업이 이미 시작했는지 (한국 시간) */
+export function hasStarted(key: string, time: string, now = new Date()) {
+  return new Date(`${key}T${time}:00+09:00`).getTime() <= now.getTime();
+}
