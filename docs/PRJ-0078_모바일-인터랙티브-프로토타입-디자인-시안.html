@@ -1,76 +1,129 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff9f4"><title>배움마당 | 시니어 디지털 교육</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff9f4"><meta name="description" content="배움마당 모바일 앱 인터랙티브 프로토타입">
+<title>배움마당 · 모바일 프로토타입</title>
 <style>
-:root{--bg:#fff9f4;--paper:#fff;--ink:#202b3c;--muted:#586477;--teal:#263b5b;--mint:#fce5de;--sand:#eaf1f8;--line:#e4dfda;--red:#a83232;--shadow:0 8px 24px #263b5b12}
-*{box-sizing:border-box}body{margin:0;background:#f1e8e2;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.app{width:min(100%,480px);min-height:100dvh;margin:auto;background:var(--bg);position:relative;padding-bottom:88px;box-shadow:0 0 36px #183b3212}
-header{padding:22px 20px 12px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:850;letter-spacing:-.8px;color:var(--teal)}.help{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 13px;font-weight:700}
-main{padding:8px 20px 28px}.eyebrow{font-size:14px;color:var(--muted);font-weight:700}.hero{background:var(--teal);color:#fff;border-radius:22px;padding:24px 22px;margin:10px 0 22px}.hero h1{font-size:27px;line-height:1.35;margin:8px 0}.hero p{font-size:16px;line-height:1.6;margin:8px 0 18px;color:#fff1ec}.hero button{background:#fff;color:var(--teal);border:0;border-radius:13px;padding:14px 18px;font-weight:800}
-h2{font-size:21px;margin:24px 0 13px;letter-spacing:-.5px}.sub{font-size:15px;color:var(--muted);margin-top:-7px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}.card h3{font-size:18px;margin:8px 0}.meta{font-size:15px;color:var(--muted);line-height:1.7}.tag{display:inline-block;background:var(--mint);color:var(--teal);font-size:13px;font-weight:800;border-radius:8px;padding:6px 9px}.pill{border-radius:99px;border:1px solid var(--line);padding:10px 13px;background:#fff;font-weight:700;color:var(--ink)}.pill.active{background:var(--teal);color:#fff;border-color:var(--teal)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:left;min-height:100px}.quick b{display:block;font-size:17px;margin:7px 0}.quick span{font-size:14px;color:var(--muted)}
-.btn{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:800;font-size:17px;margin-top:14px;padding:12px}.btn.secondary{background:#fff;color:var(--teal);border:1px solid var(--teal)}.btn.small{width:auto;display:inline-block;min-height:42px;font-size:15px;padding:9px 13px}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);height:78px;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px max(8px,env(safe-area-inset-bottom));z-index:5}
-nav button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}nav button strong{font-size:20px}nav button.active{color:var(--teal)}
-.view{display:none}.view.active{display:block}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.field{margin:15px 0}.field label{display:block;font-weight:800;margin-bottom:8px;font-size:16px}.field input,.field select,.field textarea{width:100%;border:1px solid #bfcfc8;border-radius:12px;background:#fff;padding:15px;font-size:17px;min-height:54px;color:var(--ink)}.field textarea{min-height:120px;resize:vertical}.hint{font-size:14px;color:var(--muted);line-height:1.5}.notice{background:var(--sand);padding:15px;border-radius:14px;font-size:15px;line-height:1.6}.stat{font-size:27px;font-weight:850;color:var(--teal)}.empty{padding:25px;text-align:center;color:var(--muted)}.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#263b5b;color:#fff;padding:12px 18px;border-radius:12px;display:none;z-index:9;width:max-content;max-width:90%}
-@media(min-width:700px){body{padding:24px 0}.app{border-radius:28px;overflow:hidden;min-height:860px}nav{bottom:24px;border-radius:0 0 28px 28px}}
-</style></head><body><div class="app">
-<header><div class="brand">배움마당</div><button class="help" onclick="toast('도움이 필요하면 운영자에게 문의해 주세요.')">도움말</button></header>
-<div class="notice" style="margin:8px 20px 0">화면 시연용 프로토타입입니다. 신청·질문·출석 정보는 실제 서버에 저장되지 않습니다.</div>
+:root{--bg:#fff9f4;--surface:#fff;--ink:#202b3c;--muted:#586477;--navy:#263b5b;--coral:#f28c78;--coral-pale:#fce5de;--sky:#eaf1f8;--line:#e4dfda;--danger:#a83232;--shadow:0 10px 28px rgba(38,59,91,.08);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f0e9e4;color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:17px;line-height:1.55}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.shell{width:min(100%,480px);min-height:100dvh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:100px;box-shadow:0 0 42px rgba(38,59,91,.12)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 12px}.brand{font-weight:900;font-size:24px;letter-spacing:-1px;color:var(--navy)}.brand small{display:block;font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:800;margin-top:-3px}.top-actions{display:flex;gap:8px}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:14px;min-width:46px;min-height:46px;padding:8px 12px;color:var(--navy);font-weight:800}
+main{padding:8px 20px 30px}.view{display:none;animation:fade .22s ease}.view.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.2px}.hero{background:var(--navy);color:#fff;border-radius:26px;padding:25px 23px;margin:12px 0 24px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-38px;top:-40px;box-shadow:0 0 0 22px rgba(255,255,255,.04),0 0 0 44px rgba(255,255,255,.03)}.hero .eyebrow{color:#ffd6cb}.hero h1{font-size:29px;line-height:1.35;letter-spacing:-1.2px;margin:9px 0}.hero p{font-size:16px;color:#e9edf4;margin:10px 0 20px;max-width:290px}.hero .btn{background:#fff;color:var(--navy);position:relative;z-index:1}
+h1,h2,h3,p{margin-top:0}h2{font-size:23px;letter-spacing:-.7px;margin:25px 0 13px}h3{font-size:20px;letter-spacing:-.5px;margin:7px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px}.section-head h2{margin:23px 0 12px}.muted{color:var(--muted)}.small{font-size:14px}.caption{font-size:15px;color:var(--muted);line-height:1.55}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}.card.flat{box-shadow:none}.card.soft{background:var(--sky);border-color:transparent}.card.coral{background:var(--coral-pale);border-color:transparent}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.tag{display:inline-flex;align-items:center;gap:5px;background:var(--coral-pale);color:var(--navy);font-size:14px;font-weight:850;padding:6px 10px;border-radius:9px}.tag.blue{background:var(--sky)}.tag.dark{background:var(--navy);color:#fff}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:15px;min-height:56px;padding:13px 18px;font-weight:850;font-size:18px;width:100%;box-shadow:0 5px 12px rgba(38,59,91,.12)}.btn.coral{background:var(--coral);color:#263143}.btn.light{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}.btn.inline{width:auto;min-height:46px;font-size:16px;padding:10px 14px}.btn:active,.chip:active{transform:scale(.985)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 7px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 15px;white-space:nowrap;color:var(--ink);font-weight:750;min-height:44px}.chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.quick{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;min-height:120px;color:var(--ink)}.quick .glyph{width:40px;height:40px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:21px;color:var(--navy);font-weight:900}.quick b{display:block;font-size:18px;margin:8px 0 2px}.quick span:last-child{font-size:14px;color:var(--muted)}
+.course{display:flex;gap:14px;align-items:flex-start}.course-art{width:74px;height:74px;flex:0 0 74px;border-radius:19px;background:var(--sky);display:grid;place-items:center;font-size:34px}.course-info{flex:1;min-width:0}.course-info h3{margin:8px 0 4px}.course-meta{font-size:15px;color:var(--muted);line-height:1.55}.course .btn{margin-top:14px}
+.field{margin:15px 0}.field label{display:block;font-size:17px;font-weight:850;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #c9c6c1;border-radius:14px;background:#fff;padding:14px 15px;min-height:54px;color:var(--ink);font-size:17px}.field textarea{min-height:120px;resize:vertical}.field input::placeholder,.field textarea::placeholder{color:#707988}
+.notice{background:var(--sky);border-radius:16px;padding:15px 16px;font-size:15px;line-height:1.6}.notice.warn{background:#fff0eb;border:1px solid #f3c4b8}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.progress{height:10px;background:#e8e8e8;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:var(--coral);border-radius:99px;transition:width .2s}.stat{font-size:27px;font-weight:900;color:var(--navy)}.divider{height:1px;background:var(--line);margin:16px 0}
+.step{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.stepnum{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--navy);font-weight:900}.step.done .stepnum{background:var(--navy);color:#fff}.step p{margin:2px 0 0}.step label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.step input{width:22px;height:22px;accent-color:var(--navy);margin-top:5px}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}.bottomnav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);height:82px;padding:8px 8px max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line)}.bottomnav button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:800;border-radius:13px}.bottomnav button .navicon{font-size:21px;line-height:1.25}.bottomnav button.active{color:var(--navy);background:var(--sky)}
+.back{border:0;background:transparent;color:var(--navy);font-weight:850;padding:8px 0;font-size:16px}.successmark{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#eaf1f8;color:var(--navy);font-size:30px;font-weight:900;margin:10px auto 16px}.center{text-align:center}.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.toggle:last-child{border:0}.switch{width:56px;height:32px;border-radius:99px;border:0;background:#c8cbd0;padding:4px;flex:0 0 auto}.switch:after{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .18s}.switch[aria-checked="true"]{background:var(--navy)}.switch[aria-checked="true"]:after{transform:translateX(24px)}
+.toast{position:fixed;z-index:30;left:50%;bottom:98px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:13px 18px;border-radius:14px;width:max-content;max-width:90%;display:none;box-shadow:var(--shadow);font-weight:750}.toast.show{display:block}
+body.large-text{font-size:19px}body.large-text .caption,body.large-text .course-meta{font-size:17px}body.high-contrast{--bg:#fff;--surface:#fff;--ink:#111;--muted:#303030;--line:#777;--navy:#102849;--sky:#e4edf7;--coral-pale:#ffe0d8}
+@media(min-width:700px){body{padding:22px 0}.shell{border-radius:30px;overflow:hidden;min-height:850px}.bottomnav{bottom:22px;border-radius:0 0 30px 30px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="shell">
+<header class="topbar"><div class="brand">배움마당<small>LEARN TOGETHER</small></div><div class="top-actions"><button class="iconbtn" onclick="showToast('도움이 필요하면 함께 배우기에서 질문을 남겨주세요.')" aria-label="도움말">도움말</button></div></header>
 <main>
 <section class="view active" id="home">
-<div class="eyebrow">오늘도 한 걸음씩, 함께 배우는 시간</div>
-<div class="hero"><div class="eyebrow" style="color:#f8d8ce">나에게 맞는 디지털 배움</div><h1>천천히 배워도 괜찮아요.<br>함께하면 쉬워집니다.</h1><p>스마트폰부터 키오스크, AI까지 생활에 필요한 것을 배워보세요.</p><button onclick="go('classes')">내게 맞는 수업 찾기 →</button></div>
-<div class="row"><h2 style="margin-top:0">빠른 메뉴</h2><span class="hint">원하는 메뉴를 눌러보세요</span></div>
-<div class="grid"><button class="quick" onclick="go('classes')">⌕<b>수업 찾기</b><span>요일과 주제로 찾기</span></button><button class="quick" onclick="go('learning')">▤<b>내 배움</b><span>신청·출석 확인</span></button><button class="quick" onclick="go('community')">☏<b>질문하기</b><span>궁금한 점 남기기</span></button><button class="quick" onclick="go('mypage')">⚙<b>글자 크게</b><span>보기 편하게 설정</span></button></div>
-<h2>이번 주 추천 수업</h2>
-<div class="card"><span class="tag">기초 · 소수 정원</span><h3>카카오톡 사진 보내기</h3><div class="meta">화요일 오전 10:00 · 60분<br>내 스마트폰으로 직접 연습해요.</div><button class="btn" onclick="showClass('카카오톡 사진 보내기')">수업 자세히 보기</button></div>
+<div class="eyebrow">오늘도 반가워요 👋</div>
+<div class="hero"><div class="eyebrow">나에게 맞는 디지털 배움</div><h1>배우는 즐거움,<br>함께하는 일상</h1><p>천천히 배워도 괜찮아요.<br>한 걸음씩 함께해요.</p><button class="btn" onclick="go('classes')">내게 맞는 수업 찾기　→</button></div>
+<div class="section-head"><h2>이어서 연습하기</h2><span class="small muted" id="homeProgressLabel">0% 완료</span></div>
+<div class="card"><div class="row"><div><span class="tag blue">스마트폰 기초</span><h3 style="margin-top:10px">사진을 가족에게 보내기</h3><p class="caption">지난번에 배운 내용을 다시 연습해요.</p></div><div class="course-art">📷</div></div><div class="progress"><span id="homeProgress"></span></div><button class="btn light" onclick="go('practice')">복습 이어하기</button></div>
+<div class="section-head"><h2>이번 주 추천 수업</h2><button class="back" onclick="go('classes')">전체 보기 →</button></div>
+<div id="homeFeatured"></div>
+<h2>필요할 때 도움받기</h2><button class="quick" style="width:100%;display:flex;align-items:center;gap:14px;min-height:82px" onclick="go('community')"><span class="glyph">?</span><span><b style="margin:0">궁금한 점 질문하기</b><span>작은 질문도 괜찮아요.</span></span></button>
 </section>
-
 <section class="view" id="classes">
-<div class="eyebrow">배우고 싶은 것을 선택하세요</div><h2 style="margin-top:8px">수업 찾기</h2><div class="row" style="flex-wrap:wrap">
-<button class="pill active" onclick="filterClass('전체',this)">전체</button><button class="pill" onclick="filterClass('스마트폰',this)">스마트폰</button><button class="pill" onclick="filterClass('생활',this)">생활</button><button class="pill" onclick="filterClass('AI',this)">AI</button></div>
-<div class="field"><label for="dayFilter">가능한 요일</label><select id="dayFilter" onchange="renderClasses()"><option value="">요일 전체</option><option>월</option><option>화</option><option>수</option><option>목</option><option>금</option><option>토</option></select></div>
+<div class="eyebrow">배우고 싶은 생활 과제를 골라보세요</div><h2 style="margin-top:6px">수업 찾기</h2>
+<div class="chips" id="categoryChips"><button class="chip active" data-cat="전체">전체</button><button class="chip" data-cat="스마트폰">스마트폰</button><button class="chip" data-cat="키오스크">키오스크</button><button class="chip" data-cat="생활">생활</button><button class="chip" data-cat="AI">AI</button></div>
+<div class="field"><label for="dayFilter">참여하기 편한 요일</label><select id="dayFilter"><option value="">요일 전체</option><option>월</option><option>화</option><option>수</option><option>목</option><option>금</option><option>토</option></select></div>
+<div class="row"><span class="caption" id="resultCount">수업을 살펴보세요.</span><button class="back" onclick="resetFilters()">필터 초기화</button></div>
 <div id="classList"></div>
 </section>
-
 <section class="view" id="detail">
-<button class="pill" onclick="go('classes')">← 수업 목록</button><div class="card" style="margin-top:16px"><span class="tag" id="dTag">기초 과정</span><h2 id="dTitle">카카오톡 사진 보내기</h2><p class="meta" id="dMeta">화요일 오전 10:00 · 60분</p><div class="notice">수업에서 배울 내용<br>• 사진을 찍고 앨범에서 찾기<br>• 가족에게 사진 보내기<br>• 사진을 안전하게 보관하기</div><p class="meta">준비물: 본인 스마트폰, 충전된 배터리<br>장소: 동네 배움터 (상세 주소는 운영자 확인 후 표시)</p><button class="btn" onclick="enroll()">이 수업 신청하기</button><p class="hint">신청은 화면 시연용으로 브라우저에만 반영됩니다.</p></div>
+<button class="back" onclick="go('classes')">← 수업 목록</button>
+<div class="card flat" style="padding:4px 0;border:0;background:transparent;box-shadow:none"><div class="course-art" style="width:88px;height:88px;font-size:40px" id="detailArt">📷</div><div style="margin-top:18px"><span class="tag" id="detailTag">기초 과정</span><h2 id="detailTitle" style="font-size:27px;margin:10px 0">사진을 가족에게 보내기</h2><p class="caption" id="detailDesc"></p></div></div>
+<div class="card"><h3>이 수업에서 배워요</h3><div id="detailGoals"></div></div>
+<div class="card"><h3>수업 안내</h3><p class="caption" id="detailMeta"></p><div class="divider"></div><p class="caption" id="detailPlace"></p><div class="notice">준비물: 평소 사용하는 스마트폰을 가져오세요. 배터리를 미리 충전해 주세요.</div></div>
+<div class="notice warn">수업 신청은 현재 화면 시연용입니다. 실제 신청 접수 및 운영자 확인은 연결되어 있지 않습니다.</div>
+<button class="btn coral" style="margin-top:16px" onclick="enrollSelected()">이 수업 신청하기</button>
 </section>
-
+<section class="view" id="enrolled">
+<div class="successmark">✓</div><div class="center"><span class="tag blue">신청 시연 완료</span><h2 id="enrolledTitle" style="margin-top:13px">수업 신청이 완료되었어요</h2><p class="caption">신청한 수업을 내 배움에서 확인할 수 있어요.</p></div>
+<div class="card"><div class="course" id="enrolledSummary"></div></div><button class="btn" onclick="go('learning')">내 배움 확인하기</button><button class="btn light" style="margin-top:10px" onclick="go('classes')">다른 수업 둘러보기</button>
+</section>
 <section class="view" id="learning">
-<div class="eyebrow">나의 수업과 출석을 확인해요</div><h2 style="margin-top:8px">내 배움</h2><div class="card"><div class="row"><div><span class="tag">신청 완료</span><h3 id="myClass">카카오톡 사진 보내기</h3><div class="meta">화요일 오전 10:00</div></div><div class="stat">1</div></div><p class="hint">신청한 수업 수</p></div>
-<div class="card"><h3>출석 기록</h3><div class="row"><span class="meta">최근 수업 출석률</span><strong class="stat">100%</strong></div><p class="meta">출석 기록은 실제 운영 데이터 연동 전 예시입니다.</p></div>
-<div class="notice">수업 참여가 어려우셨나요?<br>도움이 필요하면 커뮤니티에서 편하게 알려주세요.</div></section>
-
-<section class="view" id="community"><div class="eyebrow">서로 도우며 배우는 공간</div><h2 style="margin-top:8px">커뮤니티</h2><div class="card"><span class="tag">질문 게시판</span><h3>궁금한 점을 남겨주세요</h3><p class="meta">개인정보, 비밀번호, 인증번호는 적지 마세요.</p><div class="field"><label for="qTitle">질문 제목</label><input id="qTitle" placeholder="예: 사진을 문자로 보내고 싶어요"></div><div class="field"><label for="qBody">질문 내용</label><textarea id="qBody" placeholder="어떤 부분이 어려운지 적어주세요."></textarea></div><button class="btn" onclick="postQuestion()">질문 등록하기</button></div><div id="posts"><div class="card"><span class="tag">많이 묻는 질문</span><h3>글자 크기를 크게 바꾸려면?</h3><p class="meta">마이 페이지에서 글자 크기를 선택할 수 있어요.</p></div></div></section>
-
-<section class="view" id="mypage"><div class="eyebrow">편안하게 이용할 수 있도록 설정해요</div><h2 style="margin-top:8px">마이 페이지</h2><div class="card"><h3>글자 크기</h3><div class="row" style="flex-wrap:wrap"><button class="pill" onclick="fontScale(1)">기본</button><button class="pill" onclick="fontScale(1.15)">크게</button><button class="pill" onclick="fontScale(1.3)">더 크게</button></div><p class="hint">선택한 크기는 이 화면에서 바로 적용됩니다.</p></div><div class="card"><h3>운영자 메뉴</h3><p class="meta">수업 배정과 출석 관리를 미리 확인합니다.</p><button class="btn secondary" onclick="go('admin')">운영관리 열기</button></div><div class="notice">실제 계정·개인정보 저장 기능은 서버 연동 이후 제공됩니다.</div></section>
-
-<section class="view" id="admin"><button class="pill" onclick="go('mypage')">← 마이 페이지</button><h2>운영관리 미리보기</h2><div class="card"><span class="tag">기존 기능 기반</span><h3>수업 자동 배정</h3><p class="meta">수강생 CSV와 수업 CSV를 등록하면 주제·요일·수준·정원에 따라 배정합니다.</p><div class="field"><label for="learnerFile">수강생 CSV</label><input type="file" id="learnerFile" accept=".csv"></div><div class="field"><label for="classFile">수업 CSV</label><input type="file" id="classFile" accept=".csv"></div><button class="btn" onclick="previewAllocation()">배정 결과 미리보기</button><div id="allocation" class="hint" style="margin-top:14px">샘플 데이터를 사용한 화면 시뮬레이션입니다. 실제 CSV 파싱·서버 저장은 수행하지 않습니다.</div></div><div class="card"><h3>출석 관리</h3><p class="meta">연속 2회 결석 여부를 확인하고 도움이 필요한 학습자에게 연락합니다.</p><button class="btn secondary" onclick="toast('출석 예시: 김순자 님 · 최근 2회 결석 · 연락 권유')">결석 주의 목록 보기</button></div></section>
+<div class="eyebrow">나의 배움이 차곡차곡 쌓여요</div><h2 style="margin-top:6px">내 배움</h2>
+<div class="card"><div class="row"><div><span class="tag blue">신청한 수업</span><h3 id="learningCourse" style="margin-top:10px">아직 신청한 수업이 없어요</h3><p class="caption" id="learningMeta">관심 있는 수업을 찾아보세요.</p></div><div class="course-art">🗓️</div></div><button class="btn light" onclick="go('classes')" id="learningAction">수업 찾아보기</button></div>
+<div class="section-head"><h2>복습 진도</h2><span class="stat" id="practicePercent">0%</span></div><div class="card"><p class="caption">사진을 가족에게 보내기</p><div class="progress"><span id="learningProgress"></span></div><p class="caption" id="practiceCount">아직 완료한 단계가 없어요.</p><button class="btn" onclick="go('practice')">복습 시작하기</button></div>
+<div class="notice">출석 및 수업 이력은 실제 운영 데이터와 연결되기 전까지 표시하지 않습니다.</div>
+</section>
+<section class="view" id="practice">
+<button class="back" onclick="go('learning')">← 내 배움</button><div class="eyebrow">한 단계씩 천천히 따라 해보세요</div><h2 style="margin-top:6px">사진 보내기 연습</h2>
+<div class="card"><div class="row"><span class="tag blue">총 4단계</span><strong id="stepCount" class="muted">0 / 4 완료</strong></div><div class="progress"><span id="practiceBar"></span></div><div id="steps"></div><div class="notice">휴대전화 기종이나 앱 버전에 따라 화면 모양이 다를 수 있어요. 어려우면 주변의 도움을 받아도 괜찮습니다.</div></div>
+<button class="btn coral" onclick="finishPractice()">연습 마치기</button>
+</section>
+<section class="view" id="community">
+<div class="eyebrow">서로 도우며 함께 배우는 공간</div><h2 style="margin-top:6px">함께 배우기</h2>
+<div class="card soft"><span class="tag blue">자주 묻는 질문</span><h3>글자가 작아서 보기 어려워요</h3><p class="caption">마이 메뉴에서 글자 크기를 크게 바꿀 수 있어요.</p><button class="btn light" onclick="go('mypage')">글자 크기 바꾸기</button></div>
+<div class="card"><span class="tag">질문 남기기</span><h3>무엇이 궁금하신가요?</h3><p class="caption">어려운 부분을 편하게 적어주세요.</p>
+<div class="field"><label for="qTitle">질문 제목</label><input id="qTitle" maxlength="80" placeholder="예: 사진을 문자로 보내고 싶어요"></div>
+<div class="field"><label for="qBody">질문 내용</label><textarea id="qBody" maxlength="1000" placeholder="어떤 부분에서 막혔는지 적어주세요."></textarea></div>
+<div class="notice warn">비밀번호, 인증번호, 계좌번호, 주민등록번호와 같은 개인정보는 적지 마세요.</div>
+<button class="btn" style="margin-top:14px" onclick="postQuestion()">질문 등록하기</button><p class="caption" id="questionFeedback" aria-live="polite"></p></div>
+<h2>함께 나눈 질문</h2><div id="posts"><div class="card"><span class="tag blue">자주 묻는 질문</span><h3>키오스크에서 이전 화면으로 가려면?</h3><p class="caption">화면의 '이전' 또는 '취소' 버튼을 찾아보세요. 기기마다 표시가 다를 수 있어요.</p></div></div>
+</section>
+<section class="view" id="mypage">
+<div class="eyebrow">내가 보기 편한 환경으로 바꿔요</div><h2 style="margin-top:6px">마이</h2>
+<div class="card"><h3>글자 크기</h3><p class="caption">읽기 편한 크기를 선택하세요.</p><div class="chips"><button class="chip active" data-font="normal">기본</button><button class="chip" data-font="large">크게</button></div>
+<div class="toggle"><div><strong>고대비 보기</strong><div class="caption">글자와 배경의 구분을 더 뚜렷하게 해요.</div></div><button class="switch" id="contrastSwitch" role="switch" aria-checked="false" aria-label="고대비 보기" onclick="toggleContrast()"></button></div></div>
+<div class="card"><h3>도움이 필요하신가요?</h3><p class="caption">질문을 남기거나 운영자에게 도움을 요청할 수 있어요.</p><button class="btn light" onclick="go('community')">도움 요청하기</button></div>
+<div class="card"><span class="tag blue">운영자 전용 시안</span><h3>운영 관리 미리보기</h3><p class="caption">수업 현황과 운영자 업무 화면의 구조를 살펴봅니다.</p><button class="btn" onclick="go('admin')">운영자 화면 보기</button></div>
+<div class="notice">글자 크기와 고대비 설정은 이 브라우저 화면에만 적용됩니다. 계정 간 동기화는 제공하지 않습니다.</div>
+</section>
+<section class="view" id="admin">
+<button class="back" onclick="go('mypage')">← 마이</button><div class="eyebrow">운영자용 화면 구성 시안</div><h2 style="margin-top:6px">수업 운영 현황</h2>
+<div class="notice warn">운영자 화면의 예시 데이터입니다. 실제 수강생·출석 정보나 CSV 파일을 읽어오지 않습니다.</div>
+<div class="quickgrid" style="margin-top:14px"><div class="card"><span class="caption">이번 주 수업</span><div class="stat">4개</div></div><div class="card"><span class="caption">신청 인원</span><div class="stat">18명</div></div><div class="card"><span class="caption">대기 인원</span><div class="stat">3명</div></div><div class="card"><span class="caption">확인할 항목</span><div class="stat">2건</div></div></div>
+<div class="card"><h3>오늘의 수업</h3><p class="caption">스마트폰 사진 보내기 · 오전 10:00</p><p class="caption">키오스크 주문 연습 · 오후 2:00</p><button class="btn light" onclick="showToast('운영자 업무 흐름 시연입니다. 실제 출석 데이터는 연결되어 있지 않습니다.')">출석 관리 살펴보기</button></div>
+</section>
 </main>
-<nav>
-<button class="active" data-go="home" onclick="go('home')"><strong>⌂</strong>홈</button>
-<button data-go="classes" onclick="go('classes')"><strong>⌕</strong>수업찾기</button>
-<button data-go="learning" onclick="go('learning')"><strong>▤</strong>내 배움</button>
-<button data-go="community" onclick="go('community')"><strong>☏</strong>커뮤니티</button>
-<button data-go="mypage" onclick="go('mypage')"><strong>◎</strong>마이</button>
-</nav><div class="toast" id="toast"></div></div>
+<nav class="bottomnav" aria-label="주요 메뉴">
+<button class="active" data-nav="home" onclick="go('home')"><span class="navicon">⌂</span>홈</button>
+<button data-nav="classes" onclick="go('classes')"><span class="navicon">⌕</span>수업</button>
+<button data-nav="learning" onclick="go('learning')"><span class="navicon">▤</span>내 배움</button>
+<button data-nav="community" onclick="go('community')"><span class="navicon">♡</span>함께</button>
+<button data-nav="mypage" onclick="go('mypage')"><span class="navicon">◎</span>마이</button>
+</nav><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
 <script>
-const classes=[
-{title:'카카오톡 사진 보내기',cat:'스마트폰',tag:'기초',day:'화',time:'10:00',duration:60,desc:'사진을 찍고 가족에게 안전하게 보내는 방법'},
-{title:'키오스크 주문 연습',cat:'생활',tag:'생활',day:'금',time:'11:00',duration:60,desc:'카페와 식당에서 무인 주문기 사용하기'},
-{title:'스마트폰 사진 정리',cat:'스마트폰',tag:'기초',day:'목',time:'14:00',duration:60,desc:'앨범 정리와 사진 공유 익히기'},
-{title:'AI에게 질문하는 방법',cat:'AI',tag:'심화',day:'토',time:'10:30',duration:80,desc:'생성형 AI를 안전하게 활용하는 첫걸음'}
-];let category='전체',selected=classes[0];
-function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id || (id==='detail'&&b.dataset.go==='classes') || (id==='admin'&&b.dataset.go==='mypage')));if(id==='classes')renderClasses();window.scrollTo({top:0,behavior:'smooth'})}
-function filterClass(c,b){category=c;document.querySelectorAll('#classes .pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderClasses()}
-function renderClasses(){let day=document.getElementById('dayFilter').value;let list=classes.filter(c=>(category==='전체'||c.cat===category)&&(!day||c.day===day));document.getElementById('classList').innerHTML=list.map(c=>`<div class="card"><span class="tag">${c.tag} · ${c.cat}</span><h3>${c.title}</h3><p class="meta">${c.day}요일 ${c.time} · ${c.duration}분<br>${c.desc}</p><button class="btn secondary" onclick="showClass('${c.title}')">상세 보기</button></div>`).join('')||'<div class="empty">조건에 맞는 수업이 없습니다.<br>다른 요일을 선택해 보세요.</div>'}
-function showClass(t){selected=classes.find(c=>c.title===t)||classes[0];document.getElementById('dTitle').textContent=selected.title;document.getElementById('dTag').textContent=selected.tag+' 과정';document.getElementById('dMeta').textContent=selected.day+'요일 '+selected.time+' · '+selected.duration+'분';go('detail')}
-function enroll(){document.getElementById('myClass').textContent=selected.title;toast('신청 시연이 완료되었습니다. 내 배움에서 확인하세요.');go('learning')}
-function postQuestion(){let t=document.getElementById('qTitle').value.trim(),b=document.getElementById('qBody').value.trim();if(!t||!b){toast('질문 제목과 내용을 입력해 주세요.');return}let el=document.createElement('div');el.className='card';let h=document.createElement('h3');h.textContent=t;let p=document.createElement('p');p.className='meta';p.textContent=b;el.append(h,p);document.getElementById('posts').prepend(el);document.getElementById('qTitle').value='';document.getElementById('qBody').value='';toast('질문이 화면에 추가되었습니다.');}
-function fontScale(n){document.querySelector('main').style.fontSize=(17*n)+'px';toast('글자 크기를 변경했습니다.')}
-function previewAllocation(){document.getElementById('allocation').innerHTML='<b>배정 미리보기 예시</b><br><br>카카오톡 기초 · 화 10:00<br>배정: 김순자, 이말순<br>대기: 박영수<br><br>미배정: 한복순 (요일/주제 조건 불일치)<br><br><span style="color:#9a5b12">실제 배정은 저장소의 Python 로직과 CSV 데이터로 서버에서 실행해야 합니다.</span>';toast('샘플 배정 결과를 표시했습니다.')}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display='none',2600)}
-renderClasses();
+const courses=[
+{id:1,title:'사진을 가족에게 보내기',cat:'스마트폰',level:'기초',day:'화',time:'오전 10:00',duration:60,art:'📷',desc:'찍은 사진을 찾아 가족이나 친구에게 안전하게 보내는 방법을 배워요.',goals:['사진을 찍고 앨범에서 찾아요.','연락처에서 가족을 찾아요.','사진을 골라 메시지로 보내요.']},
+{id:2,title:'키오스크 주문 연습',cat:'키오스크',level:'기초',day:'금',time:'오전 11:00',duration:60,art:'🥤',desc:'카페와 식당의 무인 주문기를 천천히 연습해요.',goals:['메뉴를 살펴보고 선택해요.','수량과 옵션을 확인해요.','주문 내용을 확인하고 마무리해요.']},
+{id:3,title:'스마트폰 사진 정리',cat:'스마트폰',level:'기초',day:'목',time:'오후 2:00',duration:60,art:'🖼️',desc:'사진을 찾고 앨범을 정리하는 쉬운 방법을 배워요.',goals:['최근 사진을 찾아요.','필요한 사진을 앨범으로 모아요.','사진을 안전하게 보관해요.']},
+{id:4,title:'길 찾기와 버스 이용하기',cat:'생활',level:'생활',day:'수',time:'오전 10:30',duration:70,art:'🚌',desc:'지도 앱으로 목적지를 찾고 대중교통 정보를 확인해요.',goals:['목적지를 검색해요.','버스 도착 정보를 확인해요.','안전하게 이동 경로를 살펴봐요.']},
+{id:5,title:'AI에게 질문하는 첫걸음',cat:'AI',level:'입문',day:'토',time:'오전 10:30',duration:80,art:'✨',desc:'생성형 AI에 질문하고 답변을 확인하는 방법을 익혀요.',goals:['쉬운 질문을 입력해요.','답변이 맞는지 확인해요.','개인정보를 입력하지 않고 안전하게 사용해요.']}
+];
+let category='전체',selected=courses[0],enrolled=null,completed=[false,false,false,false],toastTimer;
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id||(id==='detail'&&b.dataset.nav==='classes')||(id==='enrolled'&&b.dataset.nav==='learning')||(id==='practice'&&b.dataset.nav==='learning')||(id==='admin'&&b.dataset.nav==='mypage')));window.scrollTo({top:0,behavior:'smooth'});if(id==='classes')renderCourses();if(id==='practice')renderSteps();updateProgress()}
+function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function renderCourses(){const day=$('dayFilter').value;const list=courses.filter(c=>(category==='전체'||c.cat===category)&&(!day||c.day===day));$('resultCount').textContent='수업 '+list.length+'개를 찾았어요';$('classList').innerHTML='';if(!list.length){$('classList').innerHTML='<div class="empty">조건에 맞는 수업이 없어요.<br>요일이나 주제를 바꿔보세요.</div>';return}list.forEach(c=>{const el=document.createElement('article');el.className='card';el.innerHTML='<div class="course"><div class="course-art">'+c.art+'</div><div class="course-info"><span class="tag">'+c.level+' · '+c.cat+'</span><h3></h3><p class="course-meta"></p></div></div><button class="btn light" style="margin-top:15px">수업 자세히 보기</button>';el.querySelector('h3').textContent=c.title;el.querySelector('.course-meta').textContent=c.day+'요일 '+c.time+' · '+c.duration+'분';el.querySelector('button').addEventListener('click',()=>showDetail(c.id));$('classList').append(el)})}
+function showDetail(id){selected=courses.find(c=>c.id===id)||courses[0];$('detailArt').textContent=selected.art;$('detailTag').textContent=selected.level+' · '+selected.cat;$('detailTitle').textContent=selected.title;$('detailDesc').textContent=selected.desc;$('detailMeta').textContent=selected.day+'요일 '+selected.time+' · '+selected.duration+'분';$('detailPlace').textContent='장소: 동네 배움터 (실제 장소는 운영기관 확인 후 안내)';$('detailGoals').innerHTML='';selected.goals.forEach((g,i)=>{const p=document.createElement('p');p.className='caption';p.textContent=(i+1)+'. '+g;$('detailGoals').append(p)});go('detail')}
+function enrollSelected(){enrolled=selected;$('enrolledSummary').innerHTML='<div class="course-art">'+selected.art+'</div><div class="course-info"><h3></h3><p class="course-meta"></p></div>';$('enrolledSummary').querySelector('h3').textContent=selected.title;$('enrolledSummary').querySelector('p').textContent=selected.day+'요일 '+selected.time+' · '+selected.duration+'분';$('learningCourse').textContent=selected.title;$('learningMeta').textContent=selected.day+'요일 '+selected.time+' · '+selected.duration+'분';$('learningAction').textContent='신청한 수업 확인';go('enrolled')}
+function postQuestion(){const title=$('qTitle').value.trim(),body=$('qBody').value.trim();if(!title||!body){$('questionFeedback').textContent='질문 제목과 내용을 모두 적어주세요.';return}const card=document.createElement('article');card.className='card';const tag=document.createElement('span');tag.className='tag blue';tag.textContent='내가 남긴 질문 · 시연';const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.className='caption';p.textContent=body;card.append(tag,h,p);$('posts').prepend(card);$('qTitle').value='';$('qBody').value='';$('questionFeedback').textContent='질문이 이 화면에 추가되었어요. 서버에 전송되지는 않습니다.';showToast('질문이 화면에 추가되었어요.')}
+function renderSteps(){const labels=['사진 앱을 열어보세요.','보내고 싶은 사진을 골라보세요.','공유 또는 보내기 버튼을 찾아보세요.','가족이나 친구를 선택하고 내용을 확인해요.'];$('steps').innerHTML='';labels.forEach((label,i)=>{const row=document.createElement('div');row.className='step'+(completed[i]?' done':'');const lab=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=completed[i];cb.addEventListener('change',()=>{completed[i]=cb.checked;renderSteps();updateProgress()});const txt=document.createElement('span');txt.textContent=label;lab.append(cb,txt);const num=document.createElement('span');num.className='stepnum';num.textContent=completed[i]?'✓':String(i+1);row.append(num,lab);$('steps').append(row)})}
+function updateProgress(){const n=completed.filter(Boolean).length,p=Math.round(n/4*100);['homeProgress','learningProgress','practiceBar'].forEach(id=>$(id).style.width=p+'%');$('homeProgressLabel').textContent=p+'% 완료';$('practicePercent').textContent=p+'%';$('practiceCount').textContent=n===0?'아직 완료한 단계가 없어요.':n+'단계를 완료했어요.';$('stepCount').textContent=n+' / 4 완료'}
+function finishPractice(){const n=completed.filter(Boolean).length;if(n<4){showToast('아직 '+(4-n)+'단계가 남아 있어요. 천천히 해보세요.');return}showToast('잘하셨어요! 복습을 모두 마쳤어요.');go('learning')}
+function resetFilters(){category='전체';$('dayFilter').value='';document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('active',b.dataset.cat==='전체'));renderCourses()}
+$('categoryChips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('active',x===b));renderCourses()});$('dayFilter').addEventListener('change',renderCourses);
+document.querySelectorAll('[data-font]').forEach(b=>b.addEventListener('click',()=>{document.body.classList.toggle('large-text',b.dataset.font==='large');document.querySelectorAll('[data-font]').forEach(x=>x.classList.toggle('active',x===b));showToast(b.dataset.font==='large'?'글자를 크게 바꿨어요.':'기본 글자 크기로 바꿨어요.')}))
+function toggleContrast(){const b=$('contrastSwitch'),on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',String(on));document.body.classList.toggle('high-contrast',on);showToast(on?'고대비 보기를 켰어요.':'기본 보기로 돌아왔어요.')}
+function renderFeatured(){const c=courses[0];$('homeFeatured').innerHTML='<article class="card"><div class="course"><div class="course-art">'+c.art+'</div><div class="course-info"><span class="tag">추천 · '+c.level+'</span><h3></h3><p class="course-meta">'+c.day+'요일 '+c.time+' · '+c.duration+'분</p></div></div><button class="btn light" style="margin-top:14px">수업 자세히 보기</button></article>';$('homeFeatured').querySelector('h3').textContent=c.title;$('homeFeatured').querySelector('button').addEventListener('click',()=>showDetail(c.id))}
+renderFeatured();renderCourses();renderSteps();updateProgress();
 </script></body></html>
