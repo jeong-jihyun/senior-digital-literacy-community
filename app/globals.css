@@ -22,10 +22,10 @@ nav a{display:grid;justify-items:center;gap:4px;padding:8px 0;border-radius:14px
 nav a[aria-current]{color:var(--dp);font-weight:800}nav a[aria-current] svg{color:var(--ic);stroke-width:2.6;fill:#FFE2AE}
 
 /* 지금 내 역할 */
-.who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px var(--pad);font-size:1rem;background:var(--cream);border-block:1px solid var(--line);color:var(--ink)}
+.who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:0 var(--pad) 8px;font-size:1rem;color:var(--mut)}
 .who>span{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.who .where{flex:1 1 auto;justify-content:space-between}.who .btn{gap:4px}
 .role{padding:3px 12px;border-radius:9px;background:var(--sur);border:1px solid currentColor;color:var(--dp);font-weight:800;white-space:nowrap}.role.admin{background:#3A322C;color:#fff}.role.teacher{background:#1F5F4A;color:#fff}
-.who.admin{background:#3A322C;color:#fff;border-color:#3A322C}.who.teacher{background:#1F5F4A;color:#fff;border-color:#1F5F4A}.who.admin .role{background:#fff;color:#3A322C}.who.teacher .role{background:#fff;color:#1F5F4A}
+.who.admin,.who.teacher{padding-block:8px;color:#fff}.who.admin{background:#3A322C}.who.teacher{background:#1F5F4A}.who.admin .role{background:#fff;color:#3A322C}.who.teacher .role{background:#fff;color:#1F5F4A}
 
 /* 부품 */
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px 20px;border-radius:16px;font-weight:700;text-align:center;line-height:1.35;background:var(--gs);border:1px solid var(--cb);width:100%}
@@ -93,6 +93,9 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
  .todo.one{grid-template-columns:minmax(0,1fr)}.side.run{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
  .help{bottom:28px;right:28px}}
 
+/* 폴더블 펼침처럼 좁은 폭에서는 사진을 줄여 인사말이 어색하게 끊기지 않게 한다 */
+@media(min-width:700px) and (max-width:899px){.hi{column-gap:16px}.orb{width:14rem;margin:16px;box-shadow:0 0 0 16px #FFE9C4}}
+
 /* PC */
 @media(min-width:1100px){:root{--pad:40px;--gap:20px}.card{padding:24px}h1{font-size:2.125rem}
  nav{width:15rem;padding:32px 0 32px 24px;gap:8px}nav a{display:flex;align-items:center;gap:14px;padding:0 18px;min-height:56px;font-size:1.125rem}.ops nav{padding:32px 0 32px 24px}.ops nav a{display:flex;gap:14px;padding:0 18px;min-height:56px;font-size:1.125rem}nav a[aria-current]{background:var(--sur);box-shadow:var(--sh)}
@@ -101,3 +104,5 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
 @page{margin:18mm}
 @media print{body{background:#fff}.top,.who,nav,.skip,.noprint{display:none!important}#app,main,.side{display:block!important;padding:0!important}.paper{border:0;padding:0;font-size:24pt}.paper h2{font-size:32pt}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* 넓은 화면에서도 글자를 크게 하면 사진을 인사말 위로 올린다 */
+@media(min-width:700px){@container(max-width:32rem){.hi{grid-template-columns:minmax(0,1fr)}.hi .orb{order:-1;grid-area:auto;justify-self:center;width:11rem}.hi>.btn{max-width:none}}}
