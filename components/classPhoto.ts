@@ -10,6 +10,10 @@ import appInstall from "@/public/images/class-app-install.jpg";
 import burgerKiosk from "@/public/images/class-burger-kiosk.jpg";
 import hospitalKiosk from "@/public/images/class-hospital-kiosk.jpg";
 import civilPaper from "@/public/images/class-civil-paper.jpg";
+import taxiTrain from "@/public/images/class-taxi-train.jpg";
+import bankApp from "@/public/images/class-bank-app.jpg";
+import safeMoney from "@/public/images/class-safe-money.jpg";
+import aiLife from "@/public/images/class-ai-life.jpg";
 import cheer from "@/public/images/cheer.jpg";
 import couple from "@/public/images/couple.jpg";
 import group from "@/public/images/group.jpg";
@@ -32,6 +36,10 @@ const P = {
   burgerKiosk: { src: burgerKiosk, alt: "키오스크 앞에서 포장 봉투를 들고 웃는 어르신", pos: "50% 6%" },
   hospitalKiosk: { src: hospitalKiosk, alt: "병원 접수 기계 앞에서 접수증을 들고 웃는 어르신", pos: "50% 4%" },
   civilPaper: { src: civilPaper, alt: "무인 발급기에서 나온 종이를 보며 웃는 어르신", pos: "50% 4%" },
+  taxiTrain: { src: taxiTrain, alt: "기차역 승강장에서 휴대폰을 함께 보는 어르신 부부", pos: "50% 4%" },
+  bankApp: { src: bankApp, alt: "책상에서 휴대폰을 차분히 확인하는 어르신", pos: "50% 4%" },
+  safeMoney: { src: safeMoney, alt: "휴대폰을 들고 손바닥을 들어 거절하는 어르신과 응원하는 배우자", pos: "50% 8%" },
+  aiLife: { src: aiLife, alt: "카페에서 태블릿을 보며 나들이 계획을 세우는 어르신 세 분", pos: "50% 25%" },
   cheer: { src: cheer, alt: "휴대폰을 들고 주먹을 쥐며 웃는 어르신", pos: "50% 22%" },
   couple: { src: couple, alt: "휴대폰을 함께 보며 웃는 어르신 두 분", pos: "50% 30%" },
   group: { src: group, alt: "어르신 네 분이 휴대폰을 함께 보며 웃는 모습", pos: "50% 22%" },
@@ -44,8 +52,8 @@ const P = {
 type Name = keyof typeof P;
 // 날짜순으로 늘어놓았을 때 같은 사진이 붙지 않게 나누었다.
 const BY_ID: Record<string, Name> = {
-  "photo-send": "photoSend", "app-install": "appInstall", "bus-map": "busMap", "burger-kiosk": "burgerKiosk", "civil-paper": "civilPaper", "hospital-kiosk": "hospitalKiosk", "photo-album": "photoAlbum", "bank-app": "teacher",
-  "ai-first": "aiFirst", "ai-life": "group", "text-first": "textFirst", "video-call": "videoCall", "kiosk-order": "kioskOrder", "taxi-train": "cheer", "safe-money": "room",
+  "photo-send": "photoSend", "app-install": "appInstall", "bus-map": "busMap", "burger-kiosk": "burgerKiosk", "civil-paper": "civilPaper", "hospital-kiosk": "hospitalKiosk", "photo-album": "photoAlbum", "bank-app": "bankApp",
+  "ai-first": "aiFirst", "ai-life": "aiLife", "text-first": "textFirst", "video-call": "videoCall", "kiosk-order": "kioskOrder", "taxi-train": "taxiTrain", "safe-money": "safeMoney",
 };
 const BY_CAT: Record<Class["cat"], Name[]> = { 스마트폰: ["couple", "hands", "teacher"], 키오스크: ["tablet", "tutor"], 생활: ["group", "room"], AI: ["cheer", "tutor"] };
 /** 운영자가 새로 만든 수업은 주제에 맞는 사진 가운데 하나를 늘 같게 고른다. */
