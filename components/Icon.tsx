@@ -1,6 +1,9 @@
-import type { IconName } from "@/lib/classes";
+import type { PracticeIcon as IconName } from "@/lib/practice";
 
 const P: Record<IconName, string> = {
+  bag: "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2", cup: "M5 8h11v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h3v4h-3M8 5V3M12 5V3", card: "M3 6h18v12H3zM3 10h18",
+  phone: "M8 3h8v18H8zM11 18h2", mail: "M3 6h18v12H3zM3 7l9 7 9-7", bin: "M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13", print: "M7 9V4h10v5M5 9h14v8H5zM8 14h8v6H8z",
+  check: "M5 12l5 5 9-10", share: "M12 15V4M8 8l4-4 4 4M5 12v8h14v-8",
   home: "M4 11 12 4l8 7v9h-5v-6H9v6H4z", search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14m5 12 4 4",
   book: "M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2m0 0v14", talk: "M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5",
   user: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 20c1-4 4-5 8-5s7 1 8 5",

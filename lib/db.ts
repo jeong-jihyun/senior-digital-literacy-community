@@ -13,6 +13,11 @@ create table if not exists sessions (token_hash text primary key, user_id uuid n
 create table if not exists classes (id text primary key, title text not null, cat text not null, level text not null, day text not null, time text not null, minutes int not null, capacity int not null check (capacity > 0), icon text not null, summary text not null, goals jsonb not null, place text, sort int not null default 0, active boolean not null default true);
 create table if not exists enrollments (id uuid primary key default gen_random_uuid(), user_id uuid not null references users(id) on delete cascade, class_id text not null references classes(id), class_date date not null, status text not null check (status in ('on', 'wait', 'cancelled')), promoted_at timestamptz, created_at timestamptz not null default clock_timestamp());
 create unique index if not exists enrollments_active on enrollments (user_id, class_id, class_date) where status <> 'cancelled';
+create table if not exists questions (id uuid primary key default gen_random_uuid(), user_id uuid not null references users(id) on delete cascade, title text not null, body text not null, hidden boolean not null default false, created_at timestamptz not null default clock_timestamp());
+create index if not exists questions_recent on questions (created_at desc);
+create table if not exists answers (id uuid primary key default gen_random_uuid(), question_id uuid not null references questions(id) on delete cascade, user_id uuid references users(id) on delete set null, author text not null, body text not null, created_at timestamptz not null default clock_timestamp());
+create index if not exists answers_question on answers (question_id, created_at);
+create table if not exists reports (question_id uuid not null references questions(id) on delete cascade, user_id uuid not null references users(id) on delete cascade, created_at timestamptz not null default now(), primary key (question_id, user_id));
 create index if not exists enrollments_class on enrollments (class_id, class_date, status, created_at);
 `;
 

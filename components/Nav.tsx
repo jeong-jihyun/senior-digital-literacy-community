@@ -11,7 +11,7 @@ export default function Nav() {
   return (
     <nav aria-label="주요 메뉴">
       {ITEMS.map(([href, t, i]) => (
-        <Link key={href} href={href} aria-current={(href === "/" ? p === "/" : p.startsWith(href)) ? "page" : undefined}><Icon name={i} size={26} />{t}</Link>
+        <Link key={href} href={href} aria-current={(href === "/" ? p === "/" : p.startsWith(href) || (href === "/learning" && p.startsWith("/practice"))) ? "page" : undefined}><Icon name={i} size={26} />{t}</Link>
       ))}
     </nav>
   );

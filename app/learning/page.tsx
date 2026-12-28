@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Head from "@/components/Head";
 import Icon from "@/components/Icon";
+import PracticeList from "@/components/PracticeList";
 import { dateText, fromKey, hasStarted, timeText } from "@/lib/date";
 import { listMine, type Mine } from "@/lib/enroll";
 import { currentUser, loginReady } from "@/lib/session";
@@ -26,6 +27,7 @@ export default async function Learning({ searchParams }: { searchParams: Promise
           </section>
           {past.length > 0 && <section className="sec"><h2 data-read>지난 수업</h2><div className="todo">{past.map((i) => <Row key={i.id} m={i} />)}</div></section>}
         </>}
+      <section className="sec"><h2 data-read>집에서 연습하기</h2><p className="s" data-read>가짜 화면이라 잘못 눌러도 괜찮아요. 로그인하지 않아도 돼요.</p><PracticeList /></section>
     </>
   );
 }

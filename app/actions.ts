@@ -1,8 +1,10 @@
 "use server";
 import { redirect } from "next/navigation";
+import { addQuestion, removeQuestion, reportQuestion } from "@/lib/board";
 import { query } from "@/lib/db";
 import { cancel, cleanName, enroll, removeUser } from "@/lib/enroll";
 import { currentUser, endSession } from "@/lib/session";
+import { BODY_MAX, cleanText, DAILY_MAX, hasPrivate, TITLE_MAX } from "@/lib/text";
 
 const text = (f: FormData, k: string) => { const v = f.get(k); return typeof v === "string" ? v.slice(0, 100) : ""; };
 
@@ -24,6 +26,26 @@ export async function cancelAction(f: FormData) {
   if (!u) redirect("/login");
   const r = await cancel(u.id, text(f, "id"));
   redirect(`/learning?m=${r === "ok" ? "cancelled" : r}`);
+}
+export async function askAction(_: { error: string }, f: FormData): Promise<{ error: string }> {
+  const u = await currentUser();
+  if (!u) redirect("/login?next=/community/ask");
+  const title = cleanText(f.get("title"), TITLE_MAX)?.replace(/\n+/g, " "), body = cleanText(f.get("body"), BODY_MAX);
+  if (!title || !body) return { error: `두 칸을 모두 적어 주세요. 제목은 ${TITLE_MAX}자, 내용은 ${BODY_MAX}자까지 쓸 수 있어요.` };
+  if (hasPrivate(title) || hasPrivate(body)) return { error: "전화번호, 계좌번호, 이메일처럼 보이는 것이 있어요. 지우고 다시 올려 주세요." };
+  const id = await addQuestion(u.id, title, body);
+  if (id === "limit") return { error: `질문은 하루에 ${DAILY_MAX}개까지 올릴 수 있어요. 내일 다시 남겨 주세요.` };
+  redirect(`/community/${id}`);
+}
+export async function reportAction(f: FormData) {
+  const u = await currentUser();
+  if (!u) redirect("/login?next=/community");
+  redirect((await reportQuestion(u.id, text(f, "id"))) ? "/community?m=reported" : "/community");
+}
+export async function deleteQuestionAction(f: FormData) {
+  const u = await currentUser();
+  if (!u) redirect("/login?next=/community");
+  redirect((await removeQuestion(u.id, text(f, "id"))) ? "/community?m=deleted" : "/community");
 }
 export async function logoutAction() { await endSession(); redirect("/my"); }
 export async function leaveAction(f: FormData) {
