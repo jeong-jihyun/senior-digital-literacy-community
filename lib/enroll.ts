@@ -7,7 +7,7 @@ export type Status = "on" | "wait";
 export type Board = { ready: boolean; items: { c: Class; x: YMD; on: number; wait: number; mine: { id: string; status: Status } | null }[] };
 export type Mine = { id: string; status: Status; date: string; promoted: boolean; position: number; c: Class };
 
-const COLS = "id, title, cat, level, day, time, minutes, capacity, icon, summary, goals, place";
+const COLS = "id, title, cat, level, day, time, minutes, capacity, icon, summary, goals, place, sample";
 const isUuid = (s: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(s);
 
 /** 수업 목록과 다음 수업의 자리. 데이터베이스가 안 되면 예시 수업만 보여 준다. */
@@ -24,10 +24,18 @@ export async function getBoard(userId?: string): Promise<Board> {
       return { c, x, on: s?.on ?? 0, wait: s?.wait ?? 0, mine: m ? { id: m.id, status: m.status } : null };
     }) };
   } catch (e) { console.error("수업 목록", e instanceof Error ? e.message : e); }
-  return { ready: false, items: CLASSES.map((c) => ({ c, x: nextDate(c), on: 0, wait: 0, mine: null })) };
+  return { ready: false, items: CLASSES.map((c) => ({ c: { ...c, sample: true }, x: nextDate(c), on: 0, wait: 0, mine: null })) };
 }
 
-const lock = (c: PoolClient, classId: string, date: string) => c.query("select pg_advisory_xact_lock(78, hashtext($1))", [`${classId}/${date}`]);
+export const lock = (c: PoolClient, classId: string, date: string) => c.query("select pg_advisory_xact_lock(78, hashtext($1))", [`${classId}/${date}`]);
+
+/** 빈자리만큼 먼저 기다린 사람부터 신청으로 올린다. lock 안에서 부른다. */
+export async function fillSeats(t: PoolClient, classId: string, date: string, capacity: number) {
+  const n = (await t.query<{ n: number }>("select count(*)::int n from enrollments where class_id = $1 and class_date = $2 and status = 'on'", [classId, date])).rows[0].n;
+  if (n < capacity) await t.query(
+    `update enrollments set status = 'on', promoted_at = now() where id in
+     (select id from enrollments where class_id = $1 and class_date = $2 and status = 'wait' order by created_at, id limit $3)`, [classId, date, capacity - n]);
+}
 
 export type EnrollResult = { ok: true; id: string; status: Status } | { ok: false; why: "gone" | "started" | "dup"; id?: string };
 
@@ -58,17 +66,14 @@ export async function cancel(userId: string, id: string, now = new Date()): Prom
     await lock(t, e.class_id, e.d);
     const done = await t.query("update enrollments set status = 'cancelled' where id = $1 and status <> 'cancelled'", [id]);
     if (!done.rowCount) return "gone";
-    const n = (await t.query<{ n: number }>("select count(*)::int n from enrollments where class_id = $1 and class_date = $2 and status = 'on'", [e.class_id, e.d])).rows[0].n;
-    if (n < e.capacity) await t.query(
-      `update enrollments set status = 'on', promoted_at = now() where id in
-       (select id from enrollments where class_id = $1 and class_date = $2 and status = 'wait' order by created_at, id limit $3)`, [e.class_id, e.d, e.capacity - n]);
+    await fillSeats(t, e.class_id, e.d, e.capacity);
     return "ok";
   });
 }
 
 const MINE = `select e.id, e.status, to_char(e.class_date, 'YYYY-MM-DD') date, e.promoted_at is not null promoted,
   case when e.status = 'wait' then (select count(*)::int from enrollments w where w.class_id = e.class_id and w.class_date = e.class_date and w.status = 'wait' and (w.created_at, w.id) <= (e.created_at, e.id)) else 0 end "position",
-  json_build_object('id', c.id, 'title', c.title, 'cat', c.cat, 'level', c.level, 'day', c.day, 'time', c.time, 'minutes', c.minutes, 'capacity', c.capacity, 'icon', c.icon, 'summary', c.summary, 'goals', c.goals, 'place', c.place) c
+  json_build_object('id', c.id, 'title', c.title, 'cat', c.cat, 'level', c.level, 'day', c.day, 'time', c.time, 'minutes', c.minutes, 'capacity', c.capacity, 'icon', c.icon, 'summary', c.summary, 'goals', c.goals, 'place', c.place, 'sample', c.sample) c
   from enrollments e join classes c on c.id = e.class_id where e.user_id = $1 and e.status <> 'cancelled'`;
 
 export const listMine = (userId: string) => query<Mine>(`${MINE} order by e.class_date, c.time`, [userId]);

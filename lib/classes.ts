@@ -1,6 +1,8 @@
 // 예시 수업. 데이터베이스가 비어 있을 때 한 번 넣고, 연결이 안 될 때 둘러보기용으로도 쓴다.
 export const CATS = ["스마트폰", "키오스크", "생활", "AI"] as const;
 export const DAYS = ["월", "화", "수", "목", "금", "토", "일"] as const;
+/** 순서가 곧 배정에 쓰는 수준(1·2·3)이다. */
+export const LEVELS = ["기초", "생활 활용", "심화"] as const;
 export type Cat = (typeof CATS)[number];
 export type Day = (typeof DAYS)[number];
 export type IconName =
@@ -9,7 +11,7 @@ export type IconName =
 
 export type Class = {
   id: string; title: string; cat: Cat; level: string; day: Day; time: string; minutes: number;
-  capacity: number; icon: IconName; summary: string; goals: string[]; place?: string | null;
+  capacity: number; icon: IconName; summary: string; goals: string[]; place?: string | null; sample?: boolean;
 };
 
 export const CLASSES: Class[] = [

@@ -40,14 +40,14 @@ export default async function Classes({ searchParams }: { searchParams: Q }) {
           <div className="g3">{list.map((i) => { const { c, x } = i; return (
             <article key={c.id} className="card">
               <div className="row"><span className="art"><Icon name={c.icon} size={34} /></span><div data-read><h3>{c.title}</h3><p className="s">{dateText(x)}({c.day}) {timeText(c.time)}</p></div></div>
-              <div className="tags"><span className="tag">{c.level}</span><span className="tag o">{c.minutes}분</span><span className={i.mine ? "tag" : "tag o"}>{seat(i)}</span></div>
+              <div className="tags"><span className="tag">{c.level}</span><span className="tag o">{c.minutes}분</span>{c.sample && <span className="tag o">예시</span>}<span className={i.mine ? "tag" : "tag o"}>{seat(i)}</span></div>
               <Link href={`/classes/${c.id}`} className="btn" aria-label={`${c.title} 자세히 보기`}>자세히 보기</Link>
             </article>
           ); })}</div>
         ) : (
           <div className="card"><p data-read>맞는 수업이 없어요. 요일이나 배우고 싶은 것을 바꿔 보세요.</p><Link href="/classes" scroll={false} className="btn">처음 조건으로 보기</Link></div>
         )}
-        <Sample />
+        {list.some((i) => i.c.sample) && <Sample />}
       </section>
     </>
   );

@@ -1,6 +1,6 @@
 import type { IconName } from "./classes.ts";
 
-export type PracticeIcon = IconName | "bag" | "cup" | "card" | "phone" | "mail" | "bin" | "print" | "check" | "share";
+export type PracticeIcon = IconName | "bag" | "cup" | "card" | "phone" | "mail" | "bin" | "print" | "check" | "share" | "cal" | "list";
 export type Option = { label: string; sub?: string; icon?: PracticeIcon; pic?: number; ok?: true };
 export type Step = { say: string; head: string; layout: "apps" | "pics" | "list"; pic?: number; options: Option[] };
 export type Practice = { id: string; classId: string; title: string; goal: string; icon: PracticeIcon; device: "phone" | "kiosk"; end: string; steps: Step[] };

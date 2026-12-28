@@ -25,6 +25,8 @@ export function nextSevenDays(now?: Date) {
   return Array.from({ length: 7 }, (_, i) => ymd(base + i * DAY_MS));
 }
 
+export const todayKey = (now?: Date) => nextSevenDays(now)[0].key;
+
 /** 다음 수업 날짜. 오늘 수업이 이미 시작했거나 쉬는 날이면 그다음 주로 넘어간다. */
 export function nextDate(c: Pick<Class, "day" | "time">, now?: Date): YMD {
   const { base, minutes } = koreaNow(now);

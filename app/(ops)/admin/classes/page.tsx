@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { listClasses } from "@/lib/admin";
+import { dateText, fromKey, timeText } from "@/lib/date";
+import { requireStaff } from "@/lib/session";
+export const metadata: Metadata = { title: "수업 관리" };
+export default async function Classes({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
+  await requireStaff(true);
+  const { m } = await searchParams, list = await listClasses();
+  return (
+    <>
+      <div className="row b wrap"><h1>수업 관리</h1><Link href="/admin/classes/new" className="btn sm">새 수업 등록</Link></div>
+      {m === "saved" && <p className="note" role="status"><b>수업을 저장했어요.</b></p>}
+      <section className="card"><div className="li">{list.map((c) => { const x = fromKey(c.date); return (
+        <div key={c.id} className="row b wrap"><div className="grow"><h3>{c.title}</h3><p className="s">{dateText(x)}({x.day}) {timeText(c.time)} · {c.level}</p><p className="s">{c.place || "장소를 아직 정하지 않았어요"}</p></div>
+          <div className="tags">{!c.active && <span className="tag o">신청 안 받음</span>}{c.sample && <span className="tag o">예시</span>}<span className={c.on >= c.capacity ? "tag" : "tag o"}>{c.on} / {c.capacity}명{c.wait > 0 && ` · 대기 ${c.wait}명`}</span></div>
+          <Link href={`/admin/classes/${c.id}`} className="btn sm" aria-label={`${c.title} 고치기와 명단`}>고치기 · 명단</Link></div>
+      ); })}</div></section>
+    </>
+  );
+}

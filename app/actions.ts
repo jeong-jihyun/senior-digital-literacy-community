@@ -51,6 +51,7 @@ export async function logoutAction() { await endSession(); redirect("/my"); }
 export async function leaveAction(f: FormData) {
   const u = await currentUser();
   if (!u) redirect("/login");
+  if (u.role === "admin") redirect("/my"); // 마지막 운영자가 사라지지 않게 한다
   if (text(f, "sure") !== "yes") redirect("/my?leave=1");
   await removeUser(u.id);
   await endSession();

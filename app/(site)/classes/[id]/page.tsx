@@ -44,7 +44,7 @@ export default async function ClassDetail({ params }: P) {
           </ClassInfo>
           {!open ? <><p className="note" data-read><b>신청은 준비하고 있어요.</b><br />지금은 예시 수업을 둘러보실 수 있어요.</p><Link href="/classes" className="btn">다른 수업 보기</Link></>
             : mine ? <><p className="note" data-read><b>{mine.status === "on" ? "신청하신 수업이에요." : "대기 신청하신 수업이에요."}</b></p><Link href={`/learning/${mine.id}`} className="btn y">내 신청 보기</Link></>
-            : <><Sample /><Link href={`/classes/${c.id}/apply`} prefetch={false} className="btn y">{left ? "신청하기" : "대기 신청하기"}</Link>{!u && <p className="s" data-read>신청할 때만 로그인해요.</p>}</>}
+            : <>{c.sample && <Sample />}<Link href={`/classes/${c.id}/apply`} prefetch={false} className="btn y">{left ? "신청하기" : "대기 신청하기"}</Link>{!u && <p className="s" data-read>신청할 때만 로그인해요.</p>}</>}
         </section>
       </div>
     </>
