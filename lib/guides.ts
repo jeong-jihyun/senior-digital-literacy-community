@@ -2,14 +2,14 @@ import type { PracticeIcon } from "./practice.ts";
 
 // 읽고 따라 하는 배움 자료. 기종마다 이름이 다를 수 있어, 차이가 큰 곳은 갤럭시와 아이폰을 나누어 적는다.
 export type CourseId = "first" | "life" | "safe" | "ai";
-export type Course = { id: CourseId; title: string; sub: string; photo: "teacher" | "group" | "tablet" | "cheer"; alt: string };
+export type Course = { id: CourseId; title: string; sub: string; alt: string };
 export type Guide = { id: string; course: CourseId; title: string; why: string; min: number; icon: PracticeIcon; steps: [string, string][]; tip: string; care?: string; practice?: string };
 
 export const COURSES: Course[] = [
-  { id: "first", title: "휴대폰 첫걸음", sub: "글자 크기부터 사진, 영상 통화까지", photo: "teacher", alt: "강사가 어르신 옆에서 알려 드리는 모습" },
-  { id: "life", title: "생활이 편해지는 배움", sub: "키오스크, 버스, 병원, 은행", photo: "group", alt: "어르신 네 분이 휴대폰을 함께 보며 웃는 모습" },
-  { id: "safe", title: "내 돈과 정보 지키기", sub: "사기 문자와 전화를 막는 법", photo: "tablet", alt: "어르신들이 태블릿을 함께 살펴보는 모습" },
-  { id: "ai", title: "AI와 즐거운 취미", sub: "물어보고, 써 보고, 만들어 보기", photo: "cheer", alt: "휴대폰을 들고 주먹을 쥐며 웃는 어르신" },
+  { id: "first", title: "휴대폰 첫걸음", sub: "글자 크기부터 사진, 영상 통화까지", alt: "강사가 어르신 세 분께 휴대폰을 알려 드리는 모습" },
+  { id: "life", title: "생활이 편해지는 배움", sub: "키오스크, 버스, 병원, 은행", alt: "동네 시장에서 휴대폰을 함께 보며 웃는 어르신 부부" },
+  { id: "safe", title: "내 돈과 정보 지키기", sub: "사기 문자와 전화를 막는 법", alt: "휴대폰을 소중히 감싸 쥔 어르신과 곁에서 웃는 딸" },
+  { id: "ai", title: "AI와 즐거운 취미", sub: "물어보고, 써 보고, 만들어 보기", alt: "태블릿을 보며 꽃 그림을 그리는 어르신 두 분" },
 ];
 
 export const GUIDES: Guide[] = [

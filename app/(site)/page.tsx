@@ -11,7 +11,7 @@ import { getBoard } from "@/lib/enroll";
 import { guideOfDay } from "@/lib/guides";
 import { listNotices } from "@/lib/off";
 import { currentUser } from "@/lib/session";
-import face from "@/public/images/face.jpg";
+import face from "@/public/images/home-hello.jpg";
 
 export const dynamic = "force-dynamic"; // 날짜가 매일 바뀐다
 
@@ -31,7 +31,7 @@ export default async function Home() {
           <p className="s" data-read>천천히 배워도 괜찮아요.</p>
           <Speak />
         </div>
-        <div className="orb"><Image src={face} alt="휴대폰을 보며 웃는 어르신들" sizes="(min-width:1100px) 21rem, (min-width:700px) 17rem, 8rem" preload /></div>
+        <div className="orb"><Image src={face} alt="휴대폰을 함께 들고 환하게 웃는 어르신 부부" sizes="(min-width:1100px) 21rem, (min-width:700px) 17rem, 8rem" preload /></div>
         <Link href="/classes" className="btn y">내게 맞는 수업 찾기</Link>
       </section></div>
       <section className="sec"><div className="row b"><h2 data-read>오늘의 할 일</h2><Link href="/practice" className="btn sm">연습 더 보기</Link></div>
