@@ -93,8 +93,12 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
 .ck{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:700}.ck input{width:28px;height:28px;flex:none;accent-color:#B25000}
 .ops .top{flex-wrap:wrap}.ops nav{position:static;display:flex;overflow-x:auto;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:none;padding:4px var(--pad)}.ops nav a{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:52px;font-size:1rem}.ops main{padding-top:24px;padding-bottom:64px}
 
+/* 휴대폰: 메뉴는 아래에 자리를 차지하고, 그 위의 내용만 움직인다(components/View.tsx) */
+@media(max-width:699px){.site{height:100vh;height:100dvh;grid-template-rows:minmax(0,1fr) auto}.site nav{position:relative;grid-row:2}
+ .view{grid-row:1;overflow:hidden auto;overscroll-behavior-y:contain;background:radial-gradient(38rem 24rem at 100% 0,#FFE7C2,#FFF6E6 45%,#fff0 100%) no-repeat local,#fff}.hc .view{background:#fff}.site main{padding-bottom:104px}}
+
 /* 폴더블 펼침 · 태블릿 */
-@media(min-width:700px){:root{--pad:24px}br.m{display:none}
+@media(min-width:700px){:root{--pad:24px}.view{display:contents}br.m{display:none}
  #app{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr}.top,.who{grid-column:1/-1}nav,main{grid-row:3}.who .where{flex:0 1 auto}
  nav{position:sticky;top:0;align-self:start;inset:auto;display:flex;flex-direction:column;width:7rem;border:0;border-radius:0;box-shadow:none;background:none;padding:24px 0 24px 16px}nav a{padding:12px 4px;font-size:1rem;min-height:64px}
  .ops nav{position:sticky;flex-direction:column;overflow:visible;border:0;padding:24px 0 24px 16px}.ops nav a{display:grid;gap:4px;padding:12px 4px;min-height:64px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -113,7 +117,7 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
  main{padding:32px var(--pad) 96px;gap:32px}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.side{grid-template-columns:minmax(0,1fr) 22rem;gap:32px;align-items:start}
  .orb{width:21rem;margin-right:32px}.hi h1{font-size:2.75rem}}
 @page{margin:18mm}
-@media print{body{background:#fff}.top,.who,nav,.skip,.noprint{display:none!important}#app,main,.side{display:block!important;padding:0!important}.paper{border:0;padding:0;font-size:24pt}.paper h2{font-size:32pt}}
+@media print{.site{height:auto!important}.view{overflow:visible!important;background:none!important}body{background:#fff}.top,.who,nav,.skip,.noprint{display:none!important}#app,main,.side{display:block!important;padding:0!important}.paper{border:0;padding:0;font-size:24pt}.paper h2{font-size:32pt}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 /* 넓은 화면에서도 글자를 크게 하면 사진을 인사말 위로 올린다 */
 @media(min-width:700px){@container(max-width:32rem){.hi{grid-template-columns:minmax(0,1fr)}.hi .orb{order:-1;grid-area:auto;justify-self:center;width:11rem}.hi>.btn{max-width:none}}}
