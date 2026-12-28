@@ -23,9 +23,8 @@ nav a[aria-current]{color:var(--dp);font-weight:800}nav a[aria-current] svg{colo
 
 /* 지금 내 역할 */
 .who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:0 var(--pad) 8px;font-size:1rem;color:var(--mut)}
-.who>span{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.who .where{flex:1 1 auto;justify-content:space-between}.who .btn{gap:4px}
-.role{padding:3px 12px;border-radius:9px;background:var(--sur);border:1px solid currentColor;color:var(--dp);font-weight:800;white-space:nowrap}.role.admin{background:#3A322C;color:#fff}.role.teacher{background:#1F5F4A;color:#fff}
-.who.admin,.who.teacher{padding-block:8px;color:#fff}.who.admin{background:#3A322C}.who.teacher{background:#1F5F4A}.who.admin .role{background:#fff;color:#3A322C}.who.teacher .role{background:#fff;color:#1F5F4A}
+.who>span{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.who .where{flex:1 1 auto;justify-content:space-between}.who .btn{gap:4px;padding-inline:12px}
+.role{padding:3px 12px;border-radius:9px;background:var(--sur);border:1px solid currentColor;color:var(--dp);font-weight:800;white-space:nowrap}.role.admin{background:var(--dp);border-color:var(--dp);color:#fff}.role.teacher{background:var(--pale)}
 
 /* 부품 */
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px 20px;border-radius:16px;font-weight:700;text-align:center;line-height:1.35;background:var(--gs);border:1px solid var(--cb);width:100%}
