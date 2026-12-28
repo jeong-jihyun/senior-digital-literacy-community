@@ -4,6 +4,7 @@ import { CATS, DAYS, LEVELS, type Class, type IconName } from "./classes.ts";
 import { fromKey, hasStarted, nextDate, todayKey } from "./date.ts";
 import { query, tx } from "./db.ts";
 import { fillSeats, lock, type Status } from "./enroll.ts";
+import { loadOff } from "./off.ts";
 import { cleanText, hasPrivate, maskName } from "./text.ts";
 
 const isUuid = (s: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(s);
@@ -15,8 +16,10 @@ export type ClassRow = AdminClass & { date: string; on: number; wait: number };
 export async function listClasses(now?: Date): Promise<ClassRow[]> {
   const list = await query<AdminClass>(`select ${COLS} from classes order by active desc, sort, id`);
   const n = await query<{ class_id: string; d: string; on: number; wait: number }>(`select class_id, to_char(class_date, 'YYYY-MM-DD') d, count(*) filter (where status = 'on')::int "on", count(*) filter (where status = 'wait')::int wait from enrollments where status <> 'cancelled' and class_date >= $1 group by 1, 2`, [todayKey(now)]);
-  return list.map((c) => { const date = nextDate(c, now).key, s = n.find((r) => r.class_id === c.id && r.d === date); return { ...c, date, on: s?.on ?? 0, wait: s?.wait ?? 0 }; });
+  const off = await offDays();
+  return list.map((c) => { const date = nextDate(c, now, off).key, s = n.find((r) => r.class_id === c.id && r.d === date); return { ...c, date, on: s?.on ?? 0, wait: s?.wait ?? 0 }; });
 }
+export const offDays = () => loadOff({ query: async (s, p) => ({ rows: await query(s, p) }) });
 export const getClass = async (id: string) => (await query<AdminClass>(`select ${COLS} from classes where id = $1`, [id]))[0] ?? null;
 
 export type ClassInput = Pick<Class, "title" | "cat" | "level" | "day" | "time" | "minutes" | "capacity" | "summary" | "goals"> & { place: string | null; active: boolean; sample: boolean };
@@ -48,7 +51,7 @@ export async function saveClass(id: string | null, v: ClassInput, now = new Date
   return tx(async (t) => {
     const old = (await t.query<AdminClass>(`select ${COLS} from classes where id = $1`, [id])).rows[0];
     if (!old) return { error: "수업을 찾지 못했어요." };
-    const date = nextDate(old, now).key;
+    const date = nextDate(old, now, await loadOff(t)).key;
     await lock(t, id, date);
     const n = (await t.query<{ on: number; all: number }>(`select count(*) filter (where status = 'on')::int "on", count(*)::int "all" from enrollments where class_id = $1 and class_date = $2 and status <> 'cancelled'`, [id, date])).rows[0];
     if (n.all && (old.day !== v.day || old.time !== v.time)) return { error: `다음 수업에 신청하신 분이 ${n.all}명 있어서 요일과 시간은 바꿀 수 없어요.` };
@@ -99,8 +102,11 @@ export type Plan = { groups: { id: string; title: string; level: string; date: s
 /** 남은 자리에 명단을 나눈다. commit이 있으면 그 결과가 미리 본 것과 같을 때만 명단에 넣는다. */
 export async function planLearners(learners: Learner[], commit: string | null, now = new Date()): Promise<{ plan: Plan; sig: string; saved: boolean }> {
   return tx(async (t) => {
-    const all = (await t.query<Class>(`select ${COLS} from classes where active order by id`)).rows.map((c) => ({ c, date: nextDate(c, now).key }));
-    for (const x of all) await lock(t, x.c.id, x.date); // 늘 같은 순서로 잠가 서로 기다리지 않게 한다
+    const cs = (await t.query<Class>(`select ${COLS} from classes where active order by id`)).rows, dated = async () => { const off = await loadOff(t); return cs.map((c) => ({ c, date: nextDate(c, now, off).key })); };
+    const first = await dated();
+    for (const x of first) await lock(t, x.c.id, x.date); // 늘 같은 순서로 잠가 서로 기다리지 않게 한다
+    const all = await dated();
+    if (all.some((x, i) => x.date !== first[i].date)) commit = null; // 잠그는 사이 쉬는 날이 생겼으면 다시 보여 준다
     const n = (await t.query<{ class_id: string; d: string; status: string; name: string | null }>("select class_id, to_char(class_date, 'YYYY-MM-DD') d, status, guest_name name from enrollments where status <> 'cancelled' and class_date >= $1", [todayKey(now)])).rows.filter((r) => all.some((x) => x.c.id === r.class_id && x.date === r.d));
     const had = new Set(n.map((r) => r.name).filter(Boolean)), already = learners.filter((l) => had.has(l.name)).map((l) => l.name);
     const left = (id: string, cap: number) => Math.max(0, cap - n.filter((r) => r.class_id === id && r.status === "on").length);

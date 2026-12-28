@@ -1,23 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
+import CalledOff from "@/components/CalledOff";
 import Icon from "@/components/Icon";
 import PracticeList from "@/components/PracticeList";
 import Speak from "@/components/Speak";
 import Week, { type WeekDay } from "@/components/Week";
 import { dateText, nextSevenDays, timeText } from "@/lib/date";
 import { getBoard } from "@/lib/enroll";
+import { listNotices } from "@/lib/off";
+import { currentUser } from "@/lib/session";
 import face from "@/public/images/face.jpg";
 
 export const dynamic = "force-dynamic"; // 날짜가 매일 바뀐다
 
 export default async function Home() {
-  const { items } = await getBoard();
+  const { items } = await getBoard(), u = await currentUser().catch(() => null), off = u ? await listNotices(u.id).catch(() => []) : [];
   const days: WeekDay[] = nextSevenDays().map((x) => ({
     key: x.key, d: x.d, day: x.day, label: `${dateText(x)} ${x.day}요일`,
     items: items.filter((i) => i.x.key === x.key).map(({ c }) => ({ id: c.id, title: c.title, time: timeText(c.time), icon: c.icon })),
   }));
   return (
     <>
+      <CalledOff list={off} back="/" />
       <div className="hiw"><section className="hi">
         <div>
           <h1 data-read>안녕하세요!<br />오늘은 <br className="m" /><em>무엇을 배워</em><br />볼까요?</h1>
@@ -31,7 +35,7 @@ export default async function Home() {
       <section className="sec">
         <div className="row b"><h2 data-read>다가오는 수업</h2><Link href="/classes" className="btn sm">전체 보기</Link></div>
         <Week days={days} />
-        <p className="s">지금 보이는 수업은 예시예요.</p>
+        {items.some((i) => i.c.sample) && <p className="s">‘예시’ 수업은 연습용이라 실제로 열리지 않아요.</p>}
       </section>
       <section className="sec">
         <h2 data-read>처음 오셨다면</h2>

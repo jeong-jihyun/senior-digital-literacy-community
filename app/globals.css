@@ -75,6 +75,8 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
 
 /* 운영 화면 */
 .g4{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}.stat{gap:4px}.stat b{font-size:2rem;line-height:1.2;color:var(--dp)}
+.card.video{padding:0;overflow:hidden;gap:0}.video video{width:100%;aspect-ratio:16/9;background:#222;display:block}.video>div{padding:14px 18px 18px}
+.off{border:2px solid var(--or)}.off>div:first-child{display:grid;gap:8px}
 .li>*{border-top:1px solid var(--line);padding:14px 0}.li>*:first-child{border:0;padding-top:0}.li>*:last-child{padding-bottom:0}.li .grow{flex:1 1 14rem}
 .seg{display:flex;border:1px solid #A39A91;border-radius:14px;overflow:hidden;flex:none}.seg button{min-height:48px;padding:0 16px;font-weight:700;color:var(--mut);white-space:nowrap}.seg button+button{border-left:1px solid #A39A91}.seg button[aria-pressed=true]{background:var(--gb);color:var(--on);font-weight:800;font-size:1.1875rem}
 .paper{background:#fff;border:1px solid var(--line);padding:32px 24px;font-size:1.625rem;line-height:1.7;font-weight:700;color:#111}.paper h2{font-size:2rem;margin-bottom:16px}
@@ -105,3 +107,5 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 /* 넓은 화면에서도 글자를 크게 하면 사진을 인사말 위로 올린다 */
 @media(min-width:700px){@container(max-width:32rem){.hi{grid-template-columns:minmax(0,1fr)}.hi .orb{order:-1;grid-area:auto;justify-self:center;width:11rem}.hi>.btn{max-width:none}}}
+@media(min-width:900px){@container(max-width:36rem){.hi{grid-template-columns:minmax(0,1fr)}.hi .orb{order:-1;grid-area:auto;justify-self:center;width:11rem}.hi>.btn{max-width:none}}}
+@media(min-width:1100px){@container(max-width:42rem){.hi{grid-template-columns:minmax(0,1fr)}.hi .orb{order:-1;grid-area:auto;justify-self:center;width:11rem}.hi>.btn{max-width:none}}}

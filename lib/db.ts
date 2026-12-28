@@ -26,9 +26,13 @@ alter table enrollments add column if not exists guest_name text;
 alter table enrollments add column if not exists present boolean;
 create unique index if not exists enrollments_guest on enrollments (guest_name, class_id, class_date) where status <> 'cancelled' and guest_name is not null;
 alter table questions add column if not exists checked_at timestamptz;
+create table if not exists days_off (day date not null, class_id text not null default '', note text, primary key (day, class_id));
+alter table enrollments add column if not exists called_off boolean not null default false;
+alter table enrollments add column if not exists off_note text;
+alter table enrollments add column if not exists off_seen boolean not null default false;
 `;
 
-const VERSION = 4; // SCHEMA를 고치면 올린다
+const VERSION = 5; // SCHEMA를 고치면 올린다
 // 첫 운영자: 사용자가 2026-12-28 18:09(한국 시간)에 처음 로그인한 카카오 계정. 그 시간대에 만든 계정이 하나일 때만 정한다.
 const FIRST_ADMIN = `with one as (select id from users where provider = 'kakao' and created_at between '2026-12-28 18:00+09' and '2026-12-28 18:20+09')
   update users set role = 'admin' where id in (select id from one) and (select count(*) from one) = 1 and not exists (select 1 from users where role = 'admin')`;

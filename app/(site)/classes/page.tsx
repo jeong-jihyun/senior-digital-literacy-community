@@ -35,7 +35,7 @@ export default async function Classes({ searchParams }: { searchParams: Q }) {
         </div></div>
       </section>
       <section className="sec">
-        <h2 role="status" data-read>수업 {list.length}개</h2>
+        <h2 data-read><span role="status">수업 {list.length}개</span></h2>
         {list.length ? (
           <div className="g3">{list.map((i) => { const { c, x } = i; return (
             <article key={c.id} className="card">

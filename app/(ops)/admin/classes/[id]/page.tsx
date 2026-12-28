@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import ClassForm from "@/components/ClassForm";
 import Icon from "@/components/Icon";
 import Submit from "@/components/Submit";
-import { getClass, roster } from "@/lib/admin";
+import { getClass, offDays, roster } from "@/lib/admin";
 import { dateText, nextDate } from "@/lib/date";
 import { requireStaff } from "@/lib/session";
 import { removeGuestAction } from "../../actions";
@@ -17,7 +17,7 @@ export default async function EditClass({ params, searchParams }: { params: Prom
   if (id === "new") return <>{back}<h1>새 수업 등록</h1><div className="narrow"><ClassForm id="" v={NEW} /></div></>;
   const c = await getClass(id);
   if (!c) notFound();
-  const x = nextDate(c), list = await roster(id, x.key), on = list.filter((p) => p.status === "on"), wait = list.filter((p) => p.status === "wait");
+  const x = nextDate(c, undefined, await offDays()), list = await roster(id, x.key), on = list.filter((p) => p.status === "on"), wait = list.filter((p) => p.status === "wait");
   const rows = (l: typeof list) => <div className="li">{l.map((p, i) => <div key={p.id} className="row b wrap"><span>{i + 1}. <b>{p.name}</b></span>{p.guest ? <form action={removeGuestAction}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="class" value={id} /><Submit className="btn sm">명단에서 빼기</Submit></form> : <span className="s">직접 신청</span>}</div>)}</div>;
   return (
     <>
@@ -29,6 +29,7 @@ export default async function EditClass({ params, searchParams }: { params: Prom
           <h3>신청 {on.length} / {c.capacity}명</h3>{on.length ? rows(on) : <p>아직 신청하신 분이 없어요.</p>}
           {wait.length > 0 && <><h3>대기 {wait.length}명</h3>{rows(wait)}</>}
           <p className="s">직접 신청하신 분은 본인만 취소할 수 있어요.</p>
+          <Link href={`/admin/classes/${id}/stop`} className="btn">이날 수업 취소하기</Link>
         </section>
       </div>
     </>

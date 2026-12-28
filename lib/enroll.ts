@@ -1,6 +1,7 @@
 import type { PoolClient } from "pg";
 import { CLASSES, type Class } from "./classes.ts";
 import { dbReady, query, tx } from "./db.ts";
+import { loadOff } from "./off.ts";
 import { hasStarted, nextDate, type YMD } from "./date.ts";
 
 export type Status = "on" | "wait";
@@ -14,13 +15,14 @@ const isUuid = (s: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test
 export async function getBoard(userId?: string): Promise<Board> {
   if (dbReady) try {
     const list = await query<Class>(`select ${COLS} from classes where active order by sort, id`);
+    const off = await loadOff({ query: async (s, p) => ({ rows: await query(s, p) }) });
     const seats = await query<{ class_id: string; d: string; on: number; wait: number }>(
       `select class_id, to_char(class_date, 'YYYY-MM-DD') d, count(*) filter (where status = 'on')::int "on", count(*) filter (where status = 'wait')::int wait
        from enrollments where class_date >= current_date - 1 and status <> 'cancelled' group by 1, 2`);
     const mine = userId ? await query<{ id: string; class_id: string; d: string; status: Status }>(
       "select id, class_id, to_char(class_date, 'YYYY-MM-DD') d, status from enrollments where user_id = $1 and status <> 'cancelled' and class_date >= current_date - 1", [userId]) : [];
     return { ready: true, items: list.map((c) => {
-      const x = nextDate(c), s = seats.find((r) => r.class_id === c.id && r.d === x.key), m = mine.find((r) => r.class_id === c.id && r.d === x.key);
+      const x = nextDate(c, undefined, off), s = seats.find((r) => r.class_id === c.id && r.d === x.key), m = mine.find((r) => r.class_id === c.id && r.d === x.key);
       return { c, x, on: s?.on ?? 0, wait: s?.wait ?? 0, mine: m ? { id: m.id, status: m.status } : null };
     }) };
   } catch (e) { console.error("수업 목록", e instanceof Error ? e.message : e); }
@@ -45,7 +47,7 @@ export async function enroll(userId: string, classId: string, date: string, now 
     await lock(t, classId, date);
     const c = (await t.query<Class>(`select ${COLS} from classes where id = $1 and active`, [classId])).rows[0];
     if (!c) return { ok: false, why: "gone" };
-    if (nextDate(c, now).key !== date) return { ok: false, why: "started" };
+    if (nextDate(c, now, await loadOff(t)).key !== date) return { ok: false, why: "started" };
     const dup = (await t.query<{ id: string }>("select id from enrollments where user_id = $1 and class_id = $2 and class_date = $3 and status <> 'cancelled'", [userId, classId, date])).rows[0];
     if (dup) return { ok: false, why: "dup", id: dup.id };
     const n = (await t.query<{ n: number }>("select count(*)::int n from enrollments where class_id = $1 and class_date = $2 and status = 'on'", [classId, date])).rows[0].n;

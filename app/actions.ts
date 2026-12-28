@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { addQuestion, removeQuestion, reportQuestion } from "@/lib/board";
 import { query } from "@/lib/db";
 import { cancel, cleanName, enroll, removeUser } from "@/lib/enroll";
+import { seeNotice } from "@/lib/off";
 import { currentUser, endSession } from "@/lib/session";
 import { BODY_MAX, cleanText, DAILY_MAX, hasPrivate, TITLE_MAX } from "@/lib/text";
 
@@ -27,6 +28,12 @@ export async function cancelAction(f: FormData) {
   if (!u) redirect("/login");
   const r = await cancel(u.id, text(f, "id"));
   redirect(`/learning?m=${r === "ok" ? "cancelled" : r}`);
+}
+export async function seeNoticeAction(f: FormData) {
+  const u = await currentUser();
+  if (!u) redirect("/login");
+  await seeNotice(u.id, text(f, "id"));
+  redirect(text(f, "back") === "/" ? "/" : "/learning");
 }
 export async function askAction(_: { error: string }, f: FormData): Promise<{ error: string }> {
   const u = await currentUser();

@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { addAnswer, checkClass, planLearners, removeAnswer, removeGuest, saveAttendance, saveClass, setHidden, setTeacher, type Plan } from "@/lib/admin";
 import { checkLearner, LEARNERS_MAX, type Learner } from "@/lib/assign";
+import { checkNote, closeDays, dayRange, reopen, stopSession } from "@/lib/off";
 import { requireStaff } from "@/lib/session";
 import { BODY_MAX, cleanText, hasPrivate } from "@/lib/text";
 
@@ -56,4 +57,21 @@ export async function teacherAction(f: FormData) {
   await requireStaff(true);
   const on = text(f, "on") === "1", ok = await setTeacher(text(f, "id"), on);
   redirect(ok ? `/admin/people?m=${on ? "added" : "removed"}` : "/admin/people");
+}
+export async function closeDaysAction(f: FormData) {
+  await requireStaff(true);
+  const from = text(f, "from", 10), days = dayRange(from, text(f, "to", 10) || from), note = checkNote(text(f, "note", 100));
+  if ("error" in days || (note && typeof note === "object")) redirect("/admin/classes/off?m=fail");
+  redirect(`/admin/classes/off?m=closed&n=${await closeDays(days, "", note)}`);
+}
+export async function reopenAction(f: FormData) {
+  await requireStaff(true);
+  redirect(`/admin/classes/off?m=${(await reopen(text(f, "day", 10), text(f, "class", 60))) ? "open" : "fail"}`);
+}
+export async function stopAction(_: { error: string }, f: FormData): Promise<{ error: string }> {
+  await requireStaff(true);
+  const note = checkNote(text(f, "note", 100));
+  if (note && typeof note === "object") return note;
+  const n = await stopSession(text(f, "id", 60), text(f, "date", 10), note);
+  redirect(n === null ? "/admin/classes/off?m=fail" : `/admin/classes/off?m=closed&n=${n}`);
 }

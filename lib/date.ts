@@ -3,7 +3,7 @@ import { DAYS, type Class, type Day } from "./classes.ts";
 export type YMD = { y: number; m: number; d: number; day: Day; key: string };
 
 const DAY_MS = 86400000;
-// 날짜가 고정된 공휴일에는 수업을 쉰다. (설·추석처럼 해마다 바뀌는 날은 운영자 화면에서 정한다)
+// 날짜가 고정된 공휴일에는 수업을 쉰다. 설·추석처럼 해마다 바뀌는 날은 운영자가 ‘쉬는 날’에 넣는다(lib/off.ts).
 const CLOSED = new Set(["1-1", "3-1", "5-5", "6-6", "8-15", "10-3", "10-9", "12-25"]);
 
 /** 한국 시간 기준 오늘 0시를 UTC 숫자로 나타낸 값과 지금 시각(분) */
@@ -27,13 +27,15 @@ export function nextSevenDays(now?: Date) {
 
 export const todayKey = (now?: Date) => nextSevenDays(now)[0].key;
 
+/** 쉬는 날 모음: 모두 쉬면 "날짜", 한 수업만 쉬면 "수업/날짜" */
+export type Off = ReadonlySet<string>;
 /** 다음 수업 날짜. 오늘 수업이 이미 시작했거나 쉬는 날이면 그다음 주로 넘어간다. */
-export function nextDate(c: Pick<Class, "day" | "time">, now?: Date): YMD {
+export function nextDate(c: Pick<Class, "day" | "time"> & { id?: string }, now?: Date, off?: Off): YMD {
   const { base, minutes } = koreaNow(now);
   const [h, mi] = c.time.split(":").map(Number);
-  for (let i = 0; i < 28; i++) {
+  for (let i = 0; i < 800; i++) {
     const x = ymd(base + i * DAY_MS);
-    if (x.day === c.day && !isClosed(x) && !(i === 0 && minutes >= h * 60 + mi)) return x;
+    if (x.day === c.day && !isClosed(x) && !off?.has(x.key) && !off?.has(`${c.id}/${x.key}`) && !(i === 0 && minutes >= h * 60 + mi)) return x;
   }
   throw new Error("수업 날짜를 찾지 못했습니다");
 }
