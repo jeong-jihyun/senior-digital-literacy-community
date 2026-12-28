@@ -1,6 +1,9 @@
 import type { Class } from "@/lib/classes";
 import busMap from "@/public/images/class-bus-map.jpg";
 import photoSend from "@/public/images/class-photo-send.jpg";
+import photoAlbum from "@/public/images/class-photo-album.jpg";
+import kioskOrder from "@/public/images/class-kiosk-order.jpg";
+import aiFirst from "@/public/images/class-ai-first.jpg";
 import cheer from "@/public/images/cheer.jpg";
 import couple from "@/public/images/couple.jpg";
 import group from "@/public/images/group.jpg";
@@ -14,6 +17,9 @@ const P = {
   // 사용자가 수업에 맞춰 만들어 준 사진
   busMap: { src: busMap, alt: "버스 정류장에서 휴대폰을 보며 미소 짓는 어르신", pos: "50% 4%" },
   photoSend: { src: photoSend, alt: "거실에서 휴대폰으로 찍은 꽃 사진을 보며 웃는 어르신", pos: "50% 8%" },
+  photoAlbum: { src: photoAlbum, alt: "식탁에서 휴대폰 속 사진을 함께 보며 웃는 어르신 부부", pos: "50% 8%" },
+  kioskOrder: { src: kioskOrder, alt: "카페 키오스크를 누르는 어르신과 옆에서 돕는 직원", pos: "50% 4%" },
+  aiFirst: { src: aiFirst, alt: "주방 식탁에서 휴대폰에 말을 거는 어르신", pos: "50% 4%" },
   cheer: { src: cheer, alt: "휴대폰을 들고 주먹을 쥐며 웃는 어르신", pos: "50% 22%" },
   couple: { src: couple, alt: "휴대폰을 함께 보며 웃는 어르신 두 분", pos: "50% 30%" },
   group: { src: group, alt: "어르신 네 분이 휴대폰을 함께 보며 웃는 모습", pos: "50% 22%" },
@@ -26,8 +32,8 @@ const P = {
 type Name = keyof typeof P;
 // 날짜순으로 늘어놓았을 때 같은 사진이 붙지 않게 나누었다.
 const BY_ID: Record<string, Name> = {
-  "photo-send": "photoSend", "app-install": "teacher", "bus-map": "busMap", "burger-kiosk": "tutor", "civil-paper": "room", "hospital-kiosk": "tablet", "photo-album": "cheer", "bank-app": "teacher",
-  "ai-first": "tutor", "ai-life": "group", "text-first": "hands", "video-call": "couple", "kiosk-order": "tablet", "taxi-train": "cheer", "safe-money": "room",
+  "photo-send": "photoSend", "app-install": "teacher", "bus-map": "busMap", "burger-kiosk": "tutor", "civil-paper": "room", "hospital-kiosk": "tablet", "photo-album": "photoAlbum", "bank-app": "teacher",
+  "ai-first": "aiFirst", "ai-life": "group", "text-first": "hands", "video-call": "couple", "kiosk-order": "kioskOrder", "taxi-train": "cheer", "safe-money": "room",
 };
 const BY_CAT: Record<Class["cat"], Name[]> = { 스마트폰: ["couple", "hands", "teacher"], 키오스크: ["tablet", "tutor"], 생활: ["group", "room"], AI: ["cheer", "tutor"] };
 /** 운영자가 새로 만든 수업은 주제에 맞는 사진 가운데 하나를 늘 같게 고른다. */
