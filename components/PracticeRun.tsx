@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import type { Practice } from "@/lib/practice";
+import { PRACTICES, type Practice } from "@/lib/practice";
 import Icon from "./Icon";
 import Speak from "./Speak";
 import { saveProgress, useProgress } from "./practice";
@@ -26,6 +26,7 @@ export default function PracticeRun({ p }: { p: Practice }) {
   }, [step]);
   const go = (s: number, so = solo) => { moved.current = true; setMiss(false); saveProgress(p.id, s >= n ? { step: s, solo: so, done: true } : { step: s, solo: so }); };
 
+  const next = PRACTICES[(PRACTICES.findIndex((x) => x.id === p.id) + 1) % PRACTICES.length];
   if (step >= n) return (
     <div className="card narrow" ref={top} tabIndex={-1}>
       <span className="art"><Icon name="check" size={38} /></span>
@@ -34,7 +35,8 @@ export default function PracticeRun({ p }: { p: Practice }) {
       <p data-read>{solo ? "도움 표시 없이 혼자 해내셨어요." : "이번에는 표시 없이 혼자 해 볼까요?"}</p>
       <button type="button" className="btn y" onClick={() => go(0, true)}>혼자 해보기</button>
       <button type="button" className="btn" onClick={() => go(0, false)}>표시 보며 다시 하기</button>
-      <Link href="/learning" className="btn">내 배움으로</Link>
+      <Link href={`/practice/${next.id}`} className="btn">다음 연습: {next.title}</Link>
+      <Link href="/practice" className="btn">연습 목록 보기</Link>
     </div>
   );
   const s = p.steps[step], show = !solo || miss;
@@ -52,6 +54,8 @@ export default function PracticeRun({ p }: { p: Practice }) {
           <div className="ph">{s.head}</div>
           <div className={`scr ${s.layout}`} key={step}>
             {s.pic !== undefined && <div className="big"><Pic i={s.pic} /></div>}
+            {s.msg && <div className="msg">{s.msg}</div>}
+            {s.field && <div className="fill">{s.field}</div>}
             {s.options.map((o) => (
               <button key={o.label} type="button" className={o.ok && show ? "hint" : ""} onClick={() => (o.ok ? go(step + 1) : setMiss(true))}>
                 {o.pic !== undefined ? <Pic i={o.pic} /> : o.icon && <Icon name={o.icon} size={34} />}<span>{o.label}{o.sub && <small>{o.sub}</small>}</span>

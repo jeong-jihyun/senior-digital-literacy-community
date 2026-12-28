@@ -32,7 +32,7 @@ alter table enrollments add column if not exists off_note text;
 alter table enrollments add column if not exists off_seen boolean not null default false;
 `;
 
-const VERSION = 5; // SCHEMA를 고치면 올린다
+const VERSION = 6; // SCHEMA를 고치면 올린다
 // 첫 운영자: 사용자가 2026-12-28 18:09(한국 시간)에 처음 로그인한 카카오 계정. 그 시간대에 만든 계정이 하나일 때만 정한다.
 const FIRST_ADMIN = `with one as (select id from users where provider = 'kakao' and created_at between '2026-12-28 18:00+09' and '2026-12-28 18:20+09')
   update users set role = 'admin' where id in (select id from one) and (select count(*) from one) = 1 and not exists (select 1 from users where role = 'admin')`;
@@ -46,6 +46,8 @@ async function init(p: Pool) {
       await c.query(SCHEMA);
       const seed = CLASSES.map((x, i) => ({ ...x, place: null, sort: i, active: true, sample: true }));
       await c.query("insert into classes select * from json_populate_recordset(null::classes, $1) where not exists (select 1 from classes) on conflict do nothing", [JSON.stringify(seed)]);
+      // 6판: 예시 수업을 늘렸다. 이미 쓰던 곳에도 없는 것만 한 번 더 넣는다. 이미 있는 수업은 고치지 않는다.
+      await c.query("insert into classes select * from json_populate_recordset(null::classes, $1) on conflict do nothing", [JSON.stringify(seed)]);
       await c.query("update classes set sample = (id = any($1)) where sample is null", [CLASSES.map((x) => x.id)]);
       const n = (await c.query(FIRST_ADMIN)).rowCount;
       await c.query("insert into schema_version values ($1)", [VERSION]);

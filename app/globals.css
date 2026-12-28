@@ -61,6 +61,12 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
 .help{position:fixed;right:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;align-items:center;gap:8px;min-height:60px;padding:0 20px;border-radius:30px;background:var(--gb);color:var(--on);border:1px solid var(--cb);font-size:min(1.125rem,22px);font-weight:800;box-shadow:0 8px 22px rgba(255,150,10,.4)}.help b{font-size:1.5rem;line-height:1}
 .pic{border-radius:var(--r);width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 28%}
 
+/* 배움 자료 */
+.card.course{padding:0;gap:0;overflow:hidden}.course img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 25%}.course .in{padding:16px 20px 20px;display:grid;gap:4px}.course .tags{margin-top:8px}
+.big-ol{gap:20px}.ol strong{font-weight:800}.care{background:#FDEDEA}.hc .care{background:#fff;border:3px solid var(--dan)}.care b:first-child{color:var(--dan)}
+.today{grid-column:1/-1}.todo .today{background:var(--gs)}.today .art{background:var(--sur)}
+.faq{display:grid;gap:12px;align-content:start}
+
 /* 연습 */
 .ring{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:min(1rem,18px);font-weight:800;background:conic-gradient(var(--ic) var(--p),#F1ECE4 0);position:relative}.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--sur)}.ring>*{position:relative}
 .bar{height:12px;border-radius:9px;background:#F3EFE9;overflow:hidden;border:1px solid var(--cb)}.bar i{display:block;height:100%;background:var(--gb);border-radius:9px}
@@ -71,6 +77,7 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
 .scr.apps button,.scr.pics button{flex-direction:column;justify-content:center;text-align:center;min-height:6rem}.scr.pics button{padding:0 0 10px;overflow:hidden}.scr.pics svg{width:100%;height:5.5rem}.scr small{display:block;font-weight:500;color:var(--mut);font-size:.9375rem}
 .scr button.hint{border-color:var(--ic);box-shadow:0 0 0 5px var(--or)}.hc .scr button.hint{box-shadow:0 0 0 6px #6E2A00}
 .big{grid-column:1/-1;border-radius:14px;overflow:hidden}.big svg{width:100%;height:8rem}
+.msg{background:var(--cream);border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:14px 16px;white-space:pre-line;font-weight:600;line-height:1.5}.fill{border:2px solid #A39A91;border-radius:12px;padding:12px 14px;font-weight:700;background:#fff}.scr .msg,.scr .fill{grid-column:1/-1}
 .pre{white-space:pre-wrap}.fit{justify-self:start}.todo .tags{margin-top:6px}.todo .tags .tag{display:inline-block}
 
 /* 운영 화면 */
@@ -100,6 +107,7 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
 /* PC */
 @media(min-width:1100px){:root{--pad:40px;--gap:20px}.card{padding:24px}h1{font-size:2.125rem}
  nav{width:15rem;padding:32px 0 32px 24px;gap:8px}nav a{display:flex;align-items:center;gap:14px;padding:0 18px;min-height:56px;font-size:1.125rem}.ops nav{padding:32px 0 32px 24px}.ops nav a{display:flex;gap:14px;padding:0 18px;min-height:56px;font-size:1.125rem}nav a[aria-current]{background:var(--sur);box-shadow:var(--sh)}
+ .pic.wide{aspect-ratio:3/1;object-position:50% 22%}
  main{padding:32px var(--pad) 96px;gap:32px}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.side{grid-template-columns:minmax(0,1fr) 22rem;gap:32px;align-items:start}
  .orb{width:21rem;margin-right:32px}.hi h1{font-size:2.75rem}}
 @page{margin:18mm}
