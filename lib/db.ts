@@ -1,7 +1,8 @@
 import { Pool, type PoolClient } from "pg";
 import { CLASSES } from "./classes.ts";
 
-const url = process.env.DATABASE_URL;
+// 지금 pg가 하는 것과 같은 뜻(인증서까지 확인)을 이름으로 분명히 적어 경고를 없앤다.
+const url = process.env.DATABASE_URL?.replace(/sslmode=(prefer|require|verify-ca)\b/, "sslmode=verify-full");
 export const dbReady = !!url;
 let pool: Pool | undefined;
 let ready: Promise<unknown> | undefined;
