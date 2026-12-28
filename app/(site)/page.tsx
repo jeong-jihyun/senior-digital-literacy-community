@@ -52,7 +52,6 @@ export default async function Home() {
           <Link href="/words"><span className="art"><Icon name="book" size={34} /></span><span className="grow"><span className="s">어려운 말이 나왔다면</span><b data-read>쉬운 용어 풀이</b></span><Icon name="next" size={26} /></Link>
         </div>
       </section>
-      <Link href="/community" className="help"><b aria-hidden="true">?</b>도움말</Link>
     </>
   );
 }
