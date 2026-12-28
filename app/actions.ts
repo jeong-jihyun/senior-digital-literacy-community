@@ -1,4 +1,5 @@
 "use server";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { addQuestion, removeQuestion, reportQuestion } from "@/lib/board";
 import { query } from "@/lib/db";
@@ -15,7 +16,7 @@ export async function applyAction(f: FormData) {
   const name = cleanName(f.get("name"));
   if (!name) redirect(`${at}/apply?e=name`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) redirect(at);
-  if (name !== u.name) await query("update users set name = $1 where id = $2", [name, u.id]);
+  if (name !== u.name) { await query("update users set name = $1 where id = $2", [name, u.id]); revalidatePath("/", "layout"); }
   const r = await enroll(u.id, id, date);
   if (r.ok) redirect(`/learning/${r.id}?new=${r.status === "wait" && text(f, "expect") === "on" ? "filled" : "1"}`);
   if (r.why === "dup") redirect(`/learning/${r.id}`);
