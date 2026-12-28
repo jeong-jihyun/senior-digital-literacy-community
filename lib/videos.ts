@@ -9,10 +9,10 @@ export function readVideos(j: unknown, base = VIDEO_SITE): Video[] {
   return list.flatMap((v) => v && typeof v.id === "string" && /^[0-9a-f]{16}$/.test(v.id) && typeof v.title === "string" && v.title.trim()
     ? [{ id: v.id, title: v.title.trim().slice(0, 80), seconds: Number.isFinite(v.seconds) ? Math.max(0, Math.round(v.seconds)) : 0, video: `${base}v/${v.id}.mp4`, poster: `${base}v/${v.id}.jpg` }] : []);
 }
-/** 5분마다 새 목록을 읽는다. 읽지 못하면 null */
+/** 열 때마다 새 목록을 읽는다(방문이 드물면 저장해 둔 옛 목록이 먼저 보였다). 읽지 못하면 null */
 export async function listVideos(): Promise<Video[] | null> {
   try {
-    const r = await fetch(`${VIDEO_SITE}list.json`, { next: { revalidate: 300 }, signal: AbortSignal.timeout(4000) });
+    const r = await fetch(`${VIDEO_SITE}list.json`, { cache: "no-store", signal: AbortSignal.timeout(3000) });
     if (r.status === 404) return []; // 아직 사이트를 열지 않았다
     return r.ok ? readVideos(await r.json()) : null;
   } catch { return null; }
