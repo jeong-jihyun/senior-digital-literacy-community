@@ -4,6 +4,7 @@ import { addAnswer, checkClass, planLearners, removeAnswer, removeGuest, saveAtt
 import { checkLearner, LEARNERS_MAX, type Learner } from "@/lib/assign";
 import { checkNote, closeDays, dayRange, reopen, stopSession } from "@/lib/off";
 import { requireStaff } from "@/lib/session";
+import { checkTitle, dropFailed, removeVideo, renameVideo, retryFailed } from "@/lib/vstore";
 import { BODY_MAX, cleanText, hasPrivate } from "@/lib/text";
 
 const text = (f: FormData, k: string, max = 1000) => { const v = f.get(k); return typeof v === "string" ? v.slice(0, max) : ""; };
@@ -74,4 +75,17 @@ export async function stopAction(_: { error: string }, f: FormData): Promise<{ e
   if (note && typeof note === "object") return note;
   const n = await stopSession(text(f, "id", 60), text(f, "date", 10), note);
   redirect(n === null ? "/admin/classes/off?m=fail" : `/admin/classes/off?m=closed&n=${n}`);
+}
+export async function videoAction(f: FormData) {
+  await requireStaff(true);
+  const id = text(f, "id", 16), what = text(f, "do", 10), title = what === "rename" ? checkTitle(f.get("title")) : "";
+  let m = "fail";
+  if (typeof title !== "string") redirect(`/admin/videos?m=title&edit=${encodeURIComponent(id)}`);
+  try {
+    if (what === "rename" && (await renameVideo(id, title))) m = "renamed";
+    if (what === "remove" && (await removeVideo(id))) m = "removed";
+    if (what === "retry") { await retryFailed(id); m = "retry"; }
+    if (what === "drop") { await dropFailed(id); m = "dropped"; }
+  } catch (e) { console.error("동영상 관리", e instanceof Error ? e.message : e); }
+  redirect(`/admin/videos?m=${m}`);
 }

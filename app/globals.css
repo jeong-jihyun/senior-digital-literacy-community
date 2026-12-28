@@ -74,7 +74,7 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
 .pre{white-space:pre-wrap}.fit{justify-self:start}.todo .tags{margin-top:6px}.todo .tags .tag{display:inline-block}
 
 /* 운영 화면 */
-.g4{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}.stat{gap:4px}.stat b{font-size:2rem;line-height:1.2;color:var(--dp)}
+.row>form{flex:none}.g4{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}.stat{gap:4px}.stat b{font-size:2rem;line-height:1.2;color:var(--dp)}
 .card.video{padding:0;overflow:hidden;gap:0}.video video{width:100%;aspect-ratio:16/9;background:#222;display:block}.video>div{padding:14px 18px 18px}
 .off{border:2px solid var(--or)}.off>div:first-child{display:grid;gap:8px}
 .li>*{border-top:1px solid var(--line);padding:14px 0}.li>*:first-child{border:0;padding-top:0}.li>*:last-child{padding-bottom:0}.li .grow{flex:1 1 14rem}

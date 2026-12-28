@@ -1,6 +1,5 @@
 /** 동영상은 별도 저장소(jeong-jihyun/baeum-madang-videos)의 사이트에 있고, 여기서는 목록만 읽는다. */
 export const VIDEO_SITE = process.env.VIDEO_SITE ?? "https://jeong-jihyun.github.io/baeum-madang-videos/";
-export const VIDEO_UPLOAD = "https://github.com/jeong-jihyun/baeum-madang-videos/upload/main/videos";
 export type Video = { id: string; title: string; seconds: number; video: string; poster: string };
 
 /** 모양이 맞는 것만 남기고, 주소는 id로 직접 만든다. */
