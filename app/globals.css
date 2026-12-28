@@ -63,6 +63,7 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
 
 /* 배움 자료 */
 .card.course{padding:0;gap:0;overflow:hidden}.course img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 25%}.course .in{padding:16px 20px 20px;display:grid;gap:4px}.course .tags{margin-top:8px}
+.shot{position:relative;display:block}.when{position:absolute;left:0;bottom:-1px;background:var(--sur);color:var(--dp);border-radius:0 14px 0 0;padding:6px 16px 0 20px;font-size:1.0625rem;line-height:1.5}.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}.seat{display:inline-flex;align-items:center;gap:4px;color:var(--dp);font-size:1rem;font-weight:700;white-space:nowrap}.seat.mine{background:var(--dp);color:#fff;border-radius:9px;padding:3px 10px}
 .big-ol{gap:20px}.ol strong{font-weight:800}.care{background:#FDEDEA}.hc .care{background:#fff;border:3px solid var(--dan)}.care b:first-child{color:var(--dan)}
 .today{grid-column:1/-1}.todo .today{background:var(--gs)}.today .art{background:var(--sur)}
 .faq{display:grid;gap:12px;align-content:start}
@@ -84,7 +85,8 @@ details.card{gap:0}details[open]{row-gap:12px}summary{font-weight:700;min-height
 .row>form{flex:none}.g4{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}.stat{gap:4px}.stat b{font-size:2rem;line-height:1.2;color:var(--dp)}
 .card.video{padding:0;overflow:hidden;gap:0}.video video{width:100%;aspect-ratio:16/9;background:#222;display:block}.video>div{padding:14px 18px 18px}
 .off{border:2px solid var(--or)}.off>div:first-child{display:grid;gap:8px}
-.li>*{border-top:1px solid var(--line);padding:14px 0}.li>*:first-child{border:0;padding-top:0}.li>*:last-child{padding-bottom:0}.li .grow{flex:1 1 14rem}
+.thumb{width:7.5rem;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;flex:none}
+.li>*{border-top:1px solid var(--line);padding:14px 0}.li>*:first-child{border:0;padding-top:0}.li>*:last-child{padding-bottom:0}.li .grow{flex:1 1 14rem}.li .cl .grow{flex-basis:9rem}
 .seg{display:flex;border:1px solid #A39A91;border-radius:14px;overflow:hidden;flex:none}.seg button{min-height:48px;padding:0 16px;font-weight:700;color:var(--mut);white-space:nowrap}.seg button+button{border-left:1px solid #A39A91}.seg button[aria-pressed=true]{background:var(--gb);color:var(--on);font-weight:800;font-size:1.1875rem}
 .paper{background:#fff;border:1px solid var(--line);padding:32px 24px;font-size:1.625rem;line-height:1.7;font-weight:700;color:#111}.paper h2{font-size:2rem;margin-bottom:16px}
 .field select{font:inherit;font-weight:400;width:100%;min-height:56px;border:1px solid #A39A91;border-radius:14px;background:var(--sur);color:var(--ink);padding:12px 16px}.field small{font-weight:400;color:var(--mut);font-size:1rem}

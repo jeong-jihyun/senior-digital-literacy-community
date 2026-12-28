@@ -30,9 +30,10 @@ create table if not exists days_off (day date not null, class_id text not null d
 alter table enrollments add column if not exists called_off boolean not null default false;
 alter table enrollments add column if not exists off_note text;
 alter table enrollments add column if not exists off_seen boolean not null default false;
+create table if not exists class_photos (class_id text primary key references classes(id) on delete cascade, data bytea not null, v text not null);
 `;
 
-const VERSION = 6; // SCHEMA를 고치면 올린다
+const VERSION = 7; // SCHEMA를 고치면 올린다
 // 첫 운영자: 사용자가 2026-12-28 18:09(한국 시간)에 처음 로그인한 카카오 계정. 그 시간대에 만든 계정이 하나일 때만 정한다.
 const FIRST_ADMIN = `with one as (select id from users where provider = 'kakao' and created_at between '2026-12-28 18:00+09' and '2026-12-28 18:20+09')
   update users set role = 'admin' where id in (select id from one) and (select count(*) from one) = 1 and not exists (select 1 from users where role = 'admin')`;

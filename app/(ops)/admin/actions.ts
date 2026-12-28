@@ -17,7 +17,7 @@ export async function saveClassAction(s: ClassForm, f: FormData): Promise<ClassF
   if (typeof c === "string") return { error: c, v, n: s.n + 1 };
   const r = await saveClass(text(f, "id") || null, c);
   if ("error" in r) return { error: r.error, v, n: s.n + 1 };
-  redirect("/admin/classes?m=saved");
+  redirect(text(f, "id") ? "/admin/classes?m=saved" : `/admin/classes/${r.id}?m=new`);
 }
 export async function removeGuestAction(f: FormData) {
   await requireStaff(true);

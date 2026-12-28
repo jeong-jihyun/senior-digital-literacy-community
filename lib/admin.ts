@@ -9,7 +9,7 @@ import { cleanText, hasPrivate, maskName } from "./text.ts";
 
 const isUuid = (s: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(s);
 export type AdminClass = Class & { active: boolean; sample: boolean };
-const COLS = "id, title, cat, level, day, time, minutes, capacity, icon, summary, goals, place, active, coalesce(sample, false) sample";
+const COLS = "id, title, cat, level, day, time, minutes, capacity, icon, summary, goals, place, active, coalesce(sample, false) sample, (select p.v from class_photos p where p.class_id = classes.id) photo";
 
 /* 수업 */
 export type ClassRow = AdminClass & { date: string; on: number; wait: number };

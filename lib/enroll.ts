@@ -8,7 +8,7 @@ export type Status = "on" | "wait";
 export type Board = { ready: boolean; items: { c: Class; x: YMD; on: number; wait: number; mine: { id: string; status: Status } | null }[] };
 export type Mine = { id: string; status: Status; date: string; promoted: boolean; position: number; c: Class };
 
-const COLS = "id, title, cat, level, day, time, minutes, capacity, icon, summary, goals, place, sample";
+const COLS = "id, title, cat, level, day, time, minutes, capacity, icon, summary, goals, place, sample, (select p.v from class_photos p where p.class_id = classes.id) photo";
 const isUuid = (s: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(s);
 
 /** 수업 목록과 다음 수업의 자리. 데이터베이스가 안 되면 예시 수업만 보여 준다. */

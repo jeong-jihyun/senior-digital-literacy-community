@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ClassPic from "@/components/ClassPic";
 import Head from "@/components/Head";
 import Icon from "@/components/Icon";
 import Sample from "@/components/Sample";
@@ -38,11 +39,12 @@ export default async function Classes({ searchParams }: { searchParams: Q }) {
         <h2 data-read><span role="status">수업 {list.length}개</span></h2>
         {list.length ? (
           <div className="g3">{list.map((i) => { const { c, x } = i; return (
-            <article key={c.id} className="card">
-              <div className="row"><span className="art"><Icon name={c.icon} size={34} /></span><div data-read><h3>{c.title}</h3><p className="s">{dateText(x)}({c.day}) {timeText(c.time)}</p></div></div>
-              <div className="tags"><span className="tag">{c.level}</span><span className="tag o">{c.minutes}분</span>{c.sample && <span className="tag o">예시</span>}<span className={i.mine ? "tag" : "tag o"}>{seat(i)}</span></div>
-              <Link href={`/classes/${c.id}`} className="btn" aria-label={`${c.title} 자세히 보기`}>자세히 보기</Link>
-            </article>
+            <Link key={c.id} href={`/classes/${c.id}`} className="card course">
+              <span className="shot"><ClassPic c={c} sizes="(min-width:1100px) 20rem, (min-width:700px) 45vw, 100vw" /><b className="when" data-read>{dateText(x)} {c.day}요일</b></span>
+              <span className="in"><b className="h3" data-read>{c.title}</b>
+                <span className="s" data-read>{timeText(c.time)} · {c.minutes}분</span>
+                <span className="meta"><span className="s" data-read>{c.level}{c.sample && " · 예시"}</span><span className={i.mine ? "seat mine" : "seat"} data-read>{i.mine && <Icon name="check" size={18} />}{seat(i)}</span></span></span>
+            </Link>
           ); })}</div>
         ) : (
           <div className="card"><p data-read>맞는 수업이 없어요. 요일이나 배우고 싶은 것을 바꿔 보세요.</p><Link href="/classes" scroll={false} className="btn">처음 조건으로 보기</Link></div>

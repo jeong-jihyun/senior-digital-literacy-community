@@ -13,6 +13,8 @@ export type IconName =
 export type Class = {
   id: string; title: string; cat: Cat; level: string; day: Day; time: string; minutes: number;
   capacity: number; icon: IconName; summary: string; goals: string[]; place?: string | null; sample?: boolean;
+  /** 운영자가 넣은 사진의 판. 없으면 기본 사진 */
+  photo?: string | null;
 };
 
 export const CLASSES: Class[] = [
