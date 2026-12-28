@@ -1,4 +1,6 @@
 import type { Class } from "@/lib/classes";
+import busMap from "@/public/images/class-bus-map.jpg";
+import photoSend from "@/public/images/class-photo-send.jpg";
 import cheer from "@/public/images/cheer.jpg";
 import couple from "@/public/images/couple.jpg";
 import group from "@/public/images/group.jpg";
@@ -9,6 +11,9 @@ import teacher from "@/public/images/teacher.jpg";
 import tutor from "@/public/images/tutor.jpg";
 
 const P = {
+  // 사용자가 수업에 맞춰 만들어 준 사진
+  busMap: { src: busMap, alt: "버스 정류장에서 휴대폰을 보며 미소 짓는 어르신", pos: "50% 4%" },
+  photoSend: { src: photoSend, alt: "거실에서 휴대폰으로 찍은 꽃 사진을 보며 웃는 어르신", pos: "50% 8%" },
   cheer: { src: cheer, alt: "휴대폰을 들고 주먹을 쥐며 웃는 어르신", pos: "50% 22%" },
   couple: { src: couple, alt: "휴대폰을 함께 보며 웃는 어르신 두 분", pos: "50% 30%" },
   group: { src: group, alt: "어르신 네 분이 휴대폰을 함께 보며 웃는 모습", pos: "50% 22%" },
@@ -21,7 +26,7 @@ const P = {
 type Name = keyof typeof P;
 // 날짜순으로 늘어놓았을 때 같은 사진이 붙지 않게 나누었다.
 const BY_ID: Record<string, Name> = {
-  "photo-send": "couple", "app-install": "teacher", "bus-map": "group", "burger-kiosk": "tutor", "civil-paper": "room", "hospital-kiosk": "tablet", "photo-album": "cheer", "bank-app": "teacher",
+  "photo-send": "photoSend", "app-install": "teacher", "bus-map": "busMap", "burger-kiosk": "tutor", "civil-paper": "room", "hospital-kiosk": "tablet", "photo-album": "cheer", "bank-app": "teacher",
   "ai-first": "tutor", "ai-life": "group", "text-first": "hands", "video-call": "couple", "kiosk-order": "tablet", "taxi-train": "cheer", "safe-money": "room",
 };
 const BY_CAT: Record<Class["cat"], Name[]> = { 스마트폰: ["couple", "hands", "teacher"], 키오스크: ["tablet", "tutor"], 생활: ["group", "room"], AI: ["cheer", "tutor"] };
